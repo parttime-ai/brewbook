@@ -5,11 +5,23 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'theme/app_theme.dart';
 import 'core/routes/app_router.dart';
+import 'core/config/supabase_config.dart';
+import 'core/di/injection_container.dart' as di;
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  
+  // Initialize Supabase
+  await Supabase.initialize(
+    url: SupabaseConfig.url,
+    anonKey: SupabaseConfig.anonKey,
+  );
+  
+  // Initialize dependency injection
+  await di.setupDependencyInjection();
   
   // Set system UI overlay style
   SystemChrome.setSystemUIOverlayStyle(
