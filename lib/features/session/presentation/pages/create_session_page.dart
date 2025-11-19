@@ -299,6 +299,11 @@ class CoffeeCard extends StatefulWidget {
 
 class _CoffeeCardState extends State<CoffeeCard> {
   late CoffeeCardData _data;
+  late TextEditingController _nameController;
+  late TextEditingController _roasterController;
+  late TextEditingController _varietyController;
+  late TextEditingController _originController;
+  late TextEditingController _priceController;
 
   @override
   void initState() {
@@ -312,6 +317,43 @@ class _CoffeeCardState extends State<CoffeeCard> {
       ..roastLevel = widget.data.roastLevel
       ..photoPath = widget.data.photoPath
       ..flavors = List.from(widget.data.flavors);
+    
+    _nameController = TextEditingController(text: _data.coffeeName);
+    _roasterController = TextEditingController(text: _data.roaster);
+    _varietyController = TextEditingController(text: _data.variety);
+    _originController = TextEditingController(text: _data.origin);
+    _priceController = TextEditingController(text: _data.price);
+    
+    _nameController.addListener(() {
+      _data.coffeeName = _nameController.text;
+      _updateData();
+    });
+    _roasterController.addListener(() {
+      _data.roaster = _roasterController.text;
+      _updateData();
+    });
+    _varietyController.addListener(() {
+      _data.variety = _varietyController.text;
+      _updateData();
+    });
+    _originController.addListener(() {
+      _data.origin = _originController.text;
+      _updateData();
+    });
+    _priceController.addListener(() {
+      _data.price = _priceController.text;
+      _updateData();
+    });
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _roasterController.dispose();
+    _varietyController.dispose();
+    _originController.dispose();
+    _priceController.dispose();
+    super.dispose();
   }
 
   void _updateData() {
@@ -353,16 +395,8 @@ class _CoffeeCardState extends State<CoffeeCard> {
           AppTextField(
             label: 'Coffee Name',
             hintText: 'Enter coffee name',
-            controller: TextEditingController(text: _data.coffeeName)
-              ..addListener(() {
-                _data.coffeeName = _data.coffeeName;
-                _updateData();
-              }),
+            controller: _nameController,
             required: true,
-            onChanged: (value) {
-              _data.coffeeName = value;
-              _updateData();
-            },
           ),
 
           const SizedBox(height: 16),
@@ -371,15 +405,7 @@ class _CoffeeCardState extends State<CoffeeCard> {
           AppTextField(
             label: 'Roaster',
             hintText: 'Enter roaster name (Optional)',
-            controller: TextEditingController(text: _data.roaster)
-              ..addListener(() {
-                _data.roaster = _data.roaster;
-                _updateData();
-              }),
-            onChanged: (value) {
-              _data.roaster = value;
-              _updateData();
-            },
+            controller: _roasterController,
           ),
 
           const SizedBox(height: 16),
@@ -388,16 +414,8 @@ class _CoffeeCardState extends State<CoffeeCard> {
           AppTextField(
             label: 'Variety',
             hintText: 'e.g., Bourbon, Geisha, Typica',
-            controller: TextEditingController(text: _data.variety)
-              ..addListener(() {
-                _data.variety = _data.variety;
-                _updateData();
-              }),
+            controller: _varietyController,
             required: true,
-            onChanged: (value) {
-              _data.variety = value;
-              _updateData();
-            },
           ),
 
           const SizedBox(height: 16),
@@ -406,16 +424,8 @@ class _CoffeeCardState extends State<CoffeeCard> {
           AppTextField(
             label: 'Origin',
             hintText: 'e.g., Ethiopia, Colombia',
-            controller: TextEditingController(text: _data.origin)
-              ..addListener(() {
-                _data.origin = _data.origin;
-                _updateData();
-              }),
+            controller: _originController,
             required: true,
-            onChanged: (value) {
-              _data.origin = value;
-              _updateData();
-            },
           ),
 
           const SizedBox(height: 16),
@@ -424,20 +434,12 @@ class _CoffeeCardState extends State<CoffeeCard> {
           AppTextField(
             label: 'Price per kg',
             hintText: '0.00',
-            controller: TextEditingController(text: _data.price)
-              ..addListener(() {
-                _data.price = _data.price;
-                _updateData();
-              }),
+            controller: _priceController,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             prefixIcon: const Padding(
               padding: EdgeInsets.only(left: 16, right: 8),
               child: Text('\$', style: TextStyle(color: AppTheme.mutedForeground)),
             ),
-            onChanged: (value) {
-              _data.price = value;
-              _updateData();
-            },
           ),
 
           const SizedBox(height: 16),
