@@ -23,6 +23,9 @@ import '../../features/tasting/domain/repositories/tasting_note_repository.dart'
 import '../../features/tasting/domain/services/session_score_calculator.dart';
 import '../../features/tasting/domain/usecases/submit_tasting_note_usecase.dart';
 import '../../features/tasting/data/repositories/supabase_tasting_note_repository.dart';
+import '../../features/auth/presentation/bloc/auth_bloc.dart';
+import '../../features/session/presentation/bloc/session_bloc.dart';
+import '../../features/tasting/presentation/bloc/tasting_bloc.dart';
 
 final getIt = GetIt.instance;
 
@@ -114,6 +117,30 @@ Future<void> setupDependencyInjection() async {
 
   getIt.registerLazySingleton<IAuthenticationService>(
     () => SupabaseAuthenticationService(getIt<SupabaseClient>()),
+  );
+
+  // BLoCs - Factory registration for new instances per screen
+  getIt.registerFactory<AuthBloc>(
+    () => AuthBloc(
+      authenticateUserUseCase: getIt<AuthenticateUserUseCase>(),
+    ),
+  );
+
+  getIt.registerFactory<SessionBloc>(
+    () => SessionBloc(
+      createSessionUseCase: getIt<CreateSessionUseCase>(),
+      joinSessionUseCase: getIt<JoinSessionUseCase>(),
+      startSessionUseCase: getIt<StartSessionUseCase>(),
+      completeSessionUseCase: getIt<CompleteSessionUseCase>(),
+      sessionRepository: getIt<ISessionRepository>(),
+    ),
+  );
+
+  getIt.registerFactory<TastingBloc>(
+    () => TastingBloc(
+      submitTastingNoteUseCase: getIt<SubmitTastingNoteUseCase>(),
+      tastingNoteRepository: getIt<ITastingNoteRepository>(),
+    ),
   );
 }
 
