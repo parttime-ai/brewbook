@@ -172,16 +172,16 @@ class _RegistrationPageState extends State<RegistrationPage> {
 
                 const SizedBox(height: 40),
 
-                // Full Name field
+                // Display Name field
                 AppTextField(
-                  label: 'Full Name',
-                  hintText: 'Enter your full name',
+                  label: 'Display Name',
+                  hintText: 'Enter your display name',
                   controller: _nameController,
                   keyboardType: TextInputType.name,
                   required: true,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return 'Please enter your full name';
+                      return 'Please enter your display name';
                     }
                     if (value.trim().length < 2) {
                       return 'Name must be at least 2 characters';
