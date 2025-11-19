@@ -96,12 +96,6 @@ class _CoffeeTastingPageState extends State<CoffeeTastingPage> {
     context.push('/tasting-completed');
   }
 
-  String _getRatingLabel(int value) {
-    if (value <= 3) return 'Low';
-    if (value <= 6) return 'Medium';
-    return 'High';
-  }
-
   @override
   Widget build(BuildContext context) {
     final progress = (_currentCoffeeIndex + 1) / _totalCoffees;
