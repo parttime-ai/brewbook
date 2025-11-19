@@ -19,6 +19,7 @@ class AppTextField extends StatelessWidget {
   final bool enabled;
   final int? maxLines;
   final bool required;
+  final TextCapitalization textCapitalization;
 
   const AppTextField({
     super.key,
@@ -34,6 +35,7 @@ class AppTextField extends StatelessWidget {
     this.enabled = true,
     this.maxLines = 1,
     this.required = false,
+    this.textCapitalization = TextCapitalization.none,
   });
 
   @override
@@ -66,6 +68,7 @@ class AppTextField extends StatelessWidget {
           controller: controller,
           obscureText: obscureText,
           keyboardType: keyboardType,
+          textCapitalization: textCapitalization,
           validator: validator,
           onChanged: onChanged,
           enabled: enabled,

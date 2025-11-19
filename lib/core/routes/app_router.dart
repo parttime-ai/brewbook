@@ -3,7 +3,6 @@
 /// Navigation setup using go_router
 /// Based on navigation.md flow
 
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/pages/landing_page.dart';
 import '../../features/auth/presentation/pages/start_page.dart';
@@ -14,7 +13,11 @@ import '../../features/auth/presentation/pages/reset_password_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/session/presentation/pages/create_session_page.dart';
 import '../../features/session/presentation/pages/session_settings_page.dart';
+import '../../features/session/presentation/pages/group_session_settings_page.dart';
+import '../../features/session/presentation/pages/join_session_page.dart';
 import '../../features/tasting/presentation/pages/coffee_tasting_page.dart';
+import '../../features/tasting/presentation/pages/tasting_completed_page.dart';
+import '../../features/tasting/presentation/pages/tasting_results_page.dart';
 
 /// App routes configuration
 /// 
@@ -78,22 +81,12 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/group-session-settings',
       name: 'group-session-settings',
-      builder: (context, state) {
-        // TODO: Implement GroupSessionSettingsPage based on group_session_settings.html
-        return const Scaffold(
-          body: Center(child: Text('Group Session Settings Page')),
-        );
-      },
+      builder: (context, state) => const GroupSessionSettingsPage(),
     ),
     GoRoute(
       path: '/join-session',
       name: 'join-session',
-      builder: (context, state) {
-        // TODO: Implement JoinSessionPage based on join_session.html
-        return const Scaffold(
-          body: Center(child: Text('Join Session Page')),
-        );
-      },
+      builder: (context, state) => const JoinSessionPage(),
     ),
     GoRoute(
       path: '/tasting',
@@ -103,22 +96,12 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/tasting-completed',
       name: 'tasting-completed',
-      builder: (context, state) {
-        // TODO: Implement TastingCompletedPage based on tasting_completed.html
-        return const Scaffold(
-          body: Center(child: Text('Tasting Completed Page')),
-        );
-      },
+      builder: (context, state) => const TastingCompletedPage(),
     ),
     GoRoute(
       path: '/results',
       name: 'results',
-      builder: (context, state) {
-        // TODO: Implement ResultsPage based on tasting_result.html
-        return const Scaffold(
-          body: Center(child: Text('Results Page')),
-        );
-      },
+      builder: (context, state) => const TastingResultsPage(),
     ),
     GoRoute(
       path: '/reset-password',
