@@ -14,6 +14,7 @@ class AppTextField extends StatelessWidget {
   final TextInputType? keyboardType;
   final String? Function(String?)? validator;
   final void Function(String)? onChanged;
+  final Widget? prefixIcon;
   final Widget? suffixIcon;
   final bool enabled;
   final int? maxLines;
@@ -28,6 +29,7 @@ class AppTextField extends StatelessWidget {
     this.keyboardType,
     this.validator,
     this.onChanged,
+    this.prefixIcon,
     this.suffixIcon,
     this.enabled = true,
     this.maxLines = 1,
@@ -76,6 +78,7 @@ class AppTextField extends StatelessWidget {
             hintStyle: AppTheme.textTheme.bodyLarge?.copyWith(
               color: AppTheme.mutedForeground.withOpacity(0.6),
             ),
+            prefixIcon: prefixIcon,
             suffixIcon: suffixIcon,
             filled: true,
             fillColor: AppTheme.input,
