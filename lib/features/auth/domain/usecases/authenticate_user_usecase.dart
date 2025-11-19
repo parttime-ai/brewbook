@@ -92,16 +92,30 @@ class AuthenticateUserUseCase {
         );
       }
 
-      // Create user entity
-      final user = User(
-        id: result.userId!,
-        email: credentials.email,
-        displayName: credentials.displayName!,
-      );
+      // Check if user profile already exists (might be created by database trigger)
+      var user = await userRepo.findById(result.userId!);
+      
+      if (user == null) {
+        // Create user entity if it doesn't exist
+        user = User(
+          id: result.userId!,
+          email: credentials.email,
+          displayName: credentials.displayName!,
+        );
 
-      final createdUser = await userRepo.create(user);
+        try {
+          user = await userRepo.create(user);
+        } catch (e) {
+          // If creation fails, try fetching again (might have been created by trigger)
+          user = await userRepo.findById(result.userId!);
+          if (user == null) {
+            // If still null, rethrow the original error
+            return AuthResponse.failure('Failed to create user profile: $e');
+          }
+        }
+      }
 
-      return AuthResponse.success(createdUser);
+      return AuthResponse.success(user);
     } catch (e) {
       return AuthResponse.failure('Failed to sign up: $e');
     }

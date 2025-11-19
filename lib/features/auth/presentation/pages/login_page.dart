@@ -10,11 +10,16 @@
 /// - Back → start_page.html
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/widgets/primary_button.dart';
 import '../../../../core/widgets/secondary_button.dart';
 import '../../../../core/widgets/app_text_field.dart';
 import '../../../../theme/app_theme.dart';
+import '../../../../core/di/injection_container.dart';
+import '../bloc/auth_bloc.dart';
+import '../bloc/auth_event.dart';
+import '../bloc/auth_state.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -36,24 +41,80 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  void _handleLogin() {
-    if (_formKey.currentState!.validate()) {
-      // TODO: Implement login logic
-      context.go('/home');
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (_) => getIt<AuthBloc>(),
+      child: BlocListener<AuthBloc, AuthState>(
+        listener: (context, state) {
+          if (state is AuthAuthenticated) {
+            context.go('/home');
+          } else if (state is AuthError) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(state.message),
+                backgroundColor: AppTheme.destructive,
+              ),
+            );
+          }
+        },
+        child: _LoginPageContent(
+          formKey: _formKey,
+          emailController: _emailController,
+          passwordController: _passwordController,
+          obscurePassword: _obscurePassword,
+          onTogglePassword: () {
+            setState(() {
+              _obscurePassword = !_obscurePassword;
+            });
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _LoginPageContent extends StatelessWidget {
+  final GlobalKey<FormState> formKey;
+  final TextEditingController emailController;
+  final TextEditingController passwordController;
+  final bool obscurePassword;
+  final VoidCallback onTogglePassword;
+
+  const _LoginPageContent({
+    required this.formKey,
+    required this.emailController,
+    required this.passwordController,
+    required this.obscurePassword,
+    required this.onTogglePassword,
+  });
+
+  void _handleLogin(BuildContext context) {
+    if (formKey.currentState!.validate()) {
+      context.read<AuthBloc>().add(
+            AuthSignInRequested(
+              email: emailController.text.trim(),
+              password: passwordController.text,
+            ),
+          );
     }
   }
 
-  void _handleSignUp() {
+  void _handleSignUp(BuildContext context) {
     context.push('/registration');
   }
 
-  void _handleForgotPassword() {
+  void _handleForgotPassword(BuildContext context) {
     context.push('/reset-password');
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return BlocBuilder<AuthBloc, AuthState>(
+      builder: (context, state) {
+        final isLoading = state is AuthLoading;
+        
+        return Scaffold(
       backgroundColor: AppTheme.cleanBeige,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -67,7 +128,7 @@ class _LoginPageState extends State<LoginPage> {
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
           child: Form(
-            key: _formKey,
+            key: formKey,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -125,7 +186,7 @@ class _LoginPageState extends State<LoginPage> {
                 AppTextField(
                   label: 'Email Address',
                   hintText: 'Enter your email',
-                  controller: _emailController,
+                  controller: emailController,
                   keyboardType: TextInputType.emailAddress,
                   validator: (value) {
                     if (value == null || value.isEmpty) {
@@ -144,19 +205,15 @@ class _LoginPageState extends State<LoginPage> {
                 AppTextField(
                   label: 'Password',
                   hintText: 'Enter your password',
-                  controller: _passwordController,
-                  obscureText: _obscurePassword,
+                  controller: passwordController,
+                  obscureText: obscurePassword,
                   required: true,
                   suffixIcon: IconButton(
                     icon: Icon(
-                      _obscurePassword ? Icons.visibility : Icons.visibility_off,
+                      obscurePassword ? Icons.visibility : Icons.visibility_off,
                       color: AppTheme.mutedForeground,
                     ),
-                    onPressed: () {
-                      setState(() {
-                        _obscurePassword = !_obscurePassword;
-                      });
-                    },
+                    onPressed: onTogglePassword,
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
@@ -171,7 +228,7 @@ class _LoginPageState extends State<LoginPage> {
                 // Login button
                 PrimaryButton(
                   text: 'Log In',
-                  onPressed: _handleLogin,
+                  onPressed: isLoading ? null : () => _handleLogin(context),
                   icon: Icons.login,
                 ),
 
@@ -180,7 +237,7 @@ class _LoginPageState extends State<LoginPage> {
                 // Sign up button
                 SecondaryButton(
                   text: 'Create Account',
-                  onPressed: _handleSignUp,
+                  onPressed: isLoading ? null : () => _handleSignUp(context),
                 ),
 
                 const SizedBox(height: 32),
@@ -207,9 +264,13 @@ class _LoginPageState extends State<LoginPage> {
 
                 // Google sign in button
                 OutlinedButton.icon(
-                  onPressed: () {
-                    // TODO: Implement Google sign in
-                  },
+                  onPressed: isLoading
+                      ? null
+                      : () {
+                          context.read<AuthBloc>().add(
+                                const AuthSignInWithGoogleRequested(),
+                              );
+                        },
                   icon: const Icon(Icons.g_mobiledata, size: 24),
                   label: const Text('Continue with Google'),
                   style: OutlinedButton.styleFrom(
@@ -227,7 +288,7 @@ class _LoginPageState extends State<LoginPage> {
                 // Forgot password link
                 Center(
                   child: TextButton(
-                    onPressed: _handleForgotPassword,
+                    onPressed: isLoading ? null : () => _handleForgotPassword(context),
                     child: Text(
                       'Forgot your password?',
                       style: AppTheme.textTheme.bodyMedium?.copyWith(
@@ -242,6 +303,8 @@ class _LoginPageState extends State<LoginPage> {
           ),
         ),
       ),
+        );
+      },
     );
   }
 }

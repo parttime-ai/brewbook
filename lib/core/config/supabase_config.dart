@@ -110,8 +110,8 @@ class SupabaseConfig {
   static const String sessionsTable = 'tasting_sessions';
   static const String coffeesTable = 'coffees';
   static const String tastingNotesTable = 'tasting_notes';
-  static const String usersTable = 'users';
   static const String ratingsTable = 'ratings';
+  // Note: User data is stored in auth.users metadata, not a separate table
 
   /// Get platform environment variables (only works on non-web platforms)
   static Map<String, String> _getPlatformEnvironment() {
