@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Session</title>
+    <script src='https://cdn.tailwindcss.com'></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                },
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                fontFamily: {
+                    sans: ["var(--font-sans)"],
+                    serif: ["var(--font-serif)"],
+                    mono: ["var(--font-mono)"],
+                },
+            },
+        }
+    }
+    </script>
+    <script>window.FontAwesomeConfig = {autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: #F6F2EC;
+            --foreground: #0f172a;
+            --card: #ffffff;
+            --card-foreground: #0f172a;
+            --primary: #6B4F3A;
+            --primary-foreground: #ffffff;
+            --secondary: #C9A27A;
+            --secondary-foreground: #ffffff;
+            --muted: #F6F2EC;
+            --muted-foreground: #0f172a;
+            --accent: #C65D3E;
+            --accent-foreground: #ffffff;
+            --destructive: #ef4444;
+            --destructive-foreground: #ffffff;
+            --border: #EEE;
+            --input: #FFFFFF;
+            --ring: #94a3b8;
+            --font-sans: Nunito;
+            --font-serif: Cormorant Garamond;
+            --font-mono: JetBrains Mono, monospace;
+            --radius: 12px;
+            --shadow: -2px 4px 12px 4px rgba(51,51,51,0.05);
+        }
+        ::-webkit-scrollbar { display: none; }
+        body { font-family: var(--font-sans); }
+        .animate-slide-in { animation: slideIn 0.3s ease-out; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .btn-scale:active { transform: scale(0.95); }
+        .photo-preview { aspect-ratio: 1; object-fit: cover; }
+        .flavor-chip { transition: all 0.2s ease; }
+        .flavor-chip.selected { transform: scale(1.05); }
+    </style>
+</head>
+<body class="bg-[#F8F5F2] min-h-screen">
+    <div id="session-setup-screen" class="pb-8">
+        <header id="header" class="sticky top-0 z-50 bg-[#F8F5F2] border-b border-[#EEE] px-5 py-4">
+            <div class="flex items-center justify-between">
+                <button onclick="history.back()" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#F4EADA] transition-colors">
+                    <i class="fa-solid fa-arrow-left text-primary text-lg"></i>
+                </button>
+                <h1 class="text-xl font-bold text-primary">Create Solo Session</h1>
+                <button onclick="toggleHelp()" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#F4EADA] transition-colors">
+                    <i class="fa-regular fa-circle-question text-primary text-lg"></i>
+                </button>
+            </div>
+        </header>
+
+        <main id="main-content" class="px-5 pt-6 space-y-5">
+            <div id="mode-toggle" class="bg-white rounded-2xl p-1 shadow-sm flex gap-1">
+                <button onclick="switchMode('solo')" id="solo-btn" class="flex-1 py-3 px-4 rounded-xl bg-accent text-white font-semibold transition-all">
+                    <i class="fa-solid fa-user mr-2"></i>Solo
+                </button>
+                <button onclick="switchMode('group')" id="group-btn" class="flex-1 py-3 px-4 rounded-xl text-primary font-semibold transition-all">
+                    <i class="fa-solid fa-users mr-2"></i>Group
+                </button>
+            </div>
+
+            <div id="solo-content" class="space-y-5 animate-slide-in">
+                <div id="coffees-container" class="space-y-4">
+                    <div class="coffee-card bg-white rounded-2xl p-6 shadow-md space-y-5" data-coffee-index="0">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg font-bold text-primary">Coffee Details</h2>
+                            <button onclick="removeCoffeeCard(0)" class="hidden text-destructive text-sm font-medium">
+                                <i class="fa-solid fa-trash mr-1"></i>Remove
+                            </button>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-primary">Coffee Name <span class="text-accent">*</span></label>
+                            <input type="text" data-field="coffee-name" placeholder="Enter coffee name" class="w-full px-4 py-3 bg-[#F8F5F2] border border-[#EEE] rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-foreground" oninput="validateForm()">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-primary">Roaster <span class="text-sm text-muted-foreground font-normal">(Optional)</span></label>
+                            <input type="text" data-field="roaster" placeholder="Enter roaster name" class="w-full px-4 py-3 bg-[#F8F5F2] border border-[#EEE] rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-foreground">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-primary">Variety <span class="text-accent">*</span></label>
+                            <div class="flex gap-2">
+                                <input type="text" data-field="variety" placeholder="Select or add variety" class="flex-1 px-4 py-3 bg-[#F8F5F2] border border-[#EEE] rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-foreground" readonly onclick="openVarietySelector(0)">
+                                <button onclick="openVarietySelector(0)" class="px-4 py-3 bg-accent text-white rounded-xl">
+                                    <i class="fa-solid fa-seedling"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-primary">Origin <span class="text-accent">*</span></label>
+                            <div class="flex gap-2">
+                                <input type="text" data-field="origin" placeholder="Select or add origin" class="flex-1 px-4 py-3 bg-[#F8F5F2] border border-[#EEE] rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-foreground" readonly onclick="openOriginSelector(0)">
+                                <button onclick="openOriginSelector(0)" class="px-4 py-3 bg-accent text-white rounded-xl">
+                                    <i class="fa-solid fa-globe"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-primary">Price per kg <span class="text-sm text-muted-foreground font-normal">(Optional)</span></label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
+                                <input type="number" data-field="price" placeholder="0.00" step="0.01" min="0" class="w-full pl-8 pr-4 py-3 bg-[#F8F5F2] border border-[#EEE] rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-foreground">
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-primary">Roast Level <span class="text-accent">*</span></label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="selectRoast(0, 'light')" data-roast="light" class="roast-btn py-3 px-2 bg-[#F8F5F2] border border-[#EEE] rounded-xl text-sm font-medium text-primary hover:border-accent transition-colors">Light</button>
+                                <button onclick="selectRoast(0, 'medium')" data-roast="medium" class="roast-btn py-3 px-2 bg-[#F8F5F2] border border-[#EEE] rounded-xl text-sm font-medium text-primary hover:border-accent transition-colors">Medium</button>
+                                <button onclick="selectRoast(0, 'dark')" data-roast="dark" class="roast-btn py-3 px-2 bg-[#F8F5F2] border border-[#EEE] rounded-xl text-sm font-medium text-primary hover:border-accent transition-colors">Dark</button>
+                                <button onclick="selectRoast(0, 'unknown')" data-roast="unknown" class="roast-btn py-3 px-2 bg-[#F8F5F2] border border-[#EEE] rounded-xl text-sm font-medium text-primary hover:border-accent transition-colors">Unknown</button>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-primary">Add Photo <span class="text-sm text-muted-foreground font-normal">(Optional)</span></label>
+                            <div class="photo-upload-area border-2 border-dashed border-[#EEE] rounded-xl p-6 text-center cursor-pointer hover:border-accent transition-colors" onclick="this.querySelector('input').click()">
+                                <i class="fa-solid fa-camera text-4xl text-secondary mb-3"></i>
+                                <p class="text-sm text-muted-foreground font-medium">Tap to add photo</p>
+                                <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 0)">
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <label class="block text-sm font-semibold text-primary">Flavor Profile <span class="text-sm text-muted-foreground font-normal">(Optional)</span></label>
+                                <button onclick="openFlavorSelector(0)" class="text-accent text-sm font-medium flex items-center gap-1">
+                                    <i class="fa-solid fa-plus"></i> Add Flavors
+                                </button>
+                            </div>
+                            <div id="selected-flavors-0" class="flex flex-wrap gap-2 min-h-[40px] p-3 bg-[#F8F5F2] rounded-xl">
+                                <p class="text-sm text-muted-foreground italic">No flavors selected</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="addCoffeeCard()" class="w-full py-4 bg-white border-2 border-accent text-accent font-bold rounded-xl hover:bg-accent hover:text-white transition-colors">
+                    <i class="fa-solid fa-plus mr-2"></i>Add Another Coffee
+                </button>
+            </div>
+
+            <div id="group-content" class="hidden space-y-5 animate-slide-in">
+                <div id="group-coffees-container" class="space-y-4">
+                    <div class="group-coffee-card bg-white rounded-2xl p-6 shadow-md space-y-5" data-coffee-index="0">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-lg font-bold text-primary">Coffee Details</h2>
+                            <button onclick="removeGroupCoffeeCard(0)" class="hidden text-destructive text-sm font-medium">
+                                <i class="fa-solid fa-trash mr-1"></i>Remove
+                            </button>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-primary">Coffee Name <span class="text-accent">*</span></label>
+                            <input type="text" data-field="coffee-name" placeholder="Enter coffee name" class="w-full px-4 py-3 bg-[#F8F5F2] border border-[#EEE] rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-foreground" oninput="validateForm()">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-primary">Roaster <span class="text-sm text-muted-foreground font-normal">(Optional)</span></label>
+                            <input type="text" data-field="roaster" placeholder="Enter roaster name" class="w-full px-4 py-3 bg-[#F8F5F2] border border-[#EEE] rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-foreground">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-primary">Variety <span class="text-accent">*</span></label>
+                            <input type="text" data-field="variety" placeholder="e.g., Bourbon, Geisha, Typica" class="w-full px-4 py-3 bg-[#F8F5F2] border border-[#EEE] rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-foreground" oninput="validateForm()">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-primary">Origin <span class="text-accent">*</span></label>
+                            <input type="text" data-field="origin" placeholder="e.g., Ethiopia, Colombia" class="w-full px-4 py-3 bg-[#F8F5F2] border border-[#EEE] rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-foreground" oninput="validateForm()">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-primary">Price per kg <span class="text-sm text-muted-foreground font-normal">(Optional)</span></label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
+                                <input type="number" data-field="price" placeholder="0.00" step="0.01" min="0" class="w-full pl-8 pr-4 py-3 bg-[#F8F5F2] border border-[#EEE] rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-foreground">
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-semibold text-primary">Add Photo <span class="text-sm text-muted-foreground font-normal">(Optional)</span></label>
+                            <div class="photo-upload-area border-2 border-dashed border-[#EEE] rounded-xl p-6 text-center cursor-pointer hover:border-accent transition-colors" onclick="this.querySelector('input').click()">
+                                <i class="fa-solid fa-camera text-4xl text-secondary mb-3"></i>
+                                <p class="text-sm text-muted-foreground font-medium">Tap to add photo</p>
+                                <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 0)">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="addCoffeeCard()" class="w-full py-4 bg-white border-2 border-accent text-accent font-bold rounded-xl hover:bg-accent hover:text-white transition-colors">
+                    <i class="fa-solid fa-plus mr-2"></i>Add Another Coffee
+                </button>
+            </div>
+        </main>
+
+        <div id="cta-section" class="fixed bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-[#F8F5F2] via-[#F8F5F2] to-transparent">
+            <button id="start-btn" onclick="startSession()" disabled class="w-full py-4 bg-accent text-white font-bold rounded-xl shadow-lg disabled:opacity-50 disabled:cursor-not-allowed btn-scale transition-all">
+                <i class="fa-solid fa-gear mr-2"></i>Continue to Settings
+            </button>
+        </div>
+
+        <div id="group-cta-section" class="hidden fixed bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-[#F8F5F2] via-[#F8F5F2] to-transparent">
+            <button id="create-group-btn" onclick="createGroupSession()" disabled class="w-full py-4 bg-accent text-white font-bold rounded-xl shadow-lg disabled:opacity-50 disabled:cursor-not-allowed btn-scale transition-all">
+                <i class="fa-solid fa-gear mr-2"></i>Continue to Settings
+            </button>
+        </div>
+    </div>
+
+    <div id="help-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-5">
+        <div class="bg-white rounded-2xl p-6 max-w-sm w-full max-h-[80vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-xl font-bold text-primary">Solo Tasting Guide</h3>
+                <button onclick="toggleHelp()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-[#F8F5F2]">
+                    <i class="fa-solid fa-xmark text-primary"></i>
+                </button>
+            </div>
+            <div class="space-y-4 text-sm text-foreground">
+                <p>Solo tastings let you record your coffee experiences privately and build your personal flavor profile.</p>
+                <div>
+                    <h4 class="font-semibold text-primary mb-2">Quick Tips:</h4>
+                    <ul class="space-y-2 list-disc list-inside">
+                        <li>Only coffee name is required to start</li>
+                        <li>Add photos to remember each coffee</li>
+                        <li>Use advanced settings for detailed scoring</li>
+                        <li>Flight mode for comparing multiple coffees</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="flavor-selector-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-end">
+        <div class="bg-white rounded-t-3xl w-full max-h-[85vh] overflow-hidden flex flex-col">
+            <div class="sticky top-0 bg-white border-b border-[#EEE] px-5 py-4 flex items-center justify-between">
+                <h3 class="text-lg font-bold text-primary">Select Flavor Notes</h3>
+                <button onclick="closeFlavorSelector()" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#F8F5F2]">
+                    <i class="fa-solid fa-xmark text-primary text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="overflow-y-auto flex-1 px-5 py-4 space-y-4">
+                <div id="flavor-category-fruity" class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-apple-whole text-red-500"></i>
+                        <h4 class="text-base font-bold text-primary">Fruity</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="toggleFlavor('Berry', 'fruity')" data-flavor="Berry" class="flavor-chip px-4 py-2 bg-red-50 text-red-700 rounded-full text-sm font-medium border border-red-200">Berry</button>
+                        <button onclick="toggleFlavor('Strawberry', 'fruity')" data-flavor="Strawberry" class="flavor-chip px-4 py-2 bg-red-50 text-red-700 rounded-full text-sm font-medium border border-red-200">Strawberry</button>
+                        <button onclick="toggleFlavor('Blueberry', 'fruity')" data-flavor="Blueberry" class="flavor-chip px-4 py-2 bg-red-50 text-red-700 rounded-full text-sm font-medium border border-red-200">Blueberry</button>
+                        <button onclick="toggleFlavor('Cherry', 'fruity')" data-flavor="Cherry" class="flavor-chip px-4 py-2 bg-red-50 text-red-700 rounded-full text-sm font-medium border border-red-200">Cherry</button>
+                        <button onclick="toggleFlavor('Orange', 'fruity')" data-flavor="Orange" class="flavor-chip px-4 py-2 bg-orange-50 text-orange-700 rounded-full text-sm font-medium border border-orange-200">Orange</button>
+                        <button onclick="toggleFlavor('Lemon', 'fruity')" data-flavor="Lemon" class="flavor-chip px-4 py-2 bg-yellow-50 text-yellow-700 rounded-full text-sm font-medium border border-yellow-200">Lemon</button>
+                        <button onclick="toggleFlavor('Peach', 'fruity')" data-flavor="Peach" class="flavor-chip px-4 py-2 bg-orange-50 text-orange-600 rounded-full text-sm font-medium border border-orange-200">Peach</button>
+                        <button onclick="toggleFlavor('Pineapple', 'fruity')" data-flavor="Pineapple" class="flavor-chip px-4 py-2 bg-yellow-50 text-yellow-600 rounded-full text-sm font-medium border border-yellow-200">Pineapple</button>
+                        <button onclick="toggleFlavor('Mango', 'fruity')" data-flavor="Mango" class="flavor-chip px-4 py-2 bg-orange-50 text-orange-600 rounded-full text-sm font-medium border border-orange-200">Mango</button>
+                        <button onclick="toggleFlavor('Apple', 'fruity')" data-flavor="Apple" class="flavor-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200">Apple</button>
+                    </div>
+                </div>
+
+                <div id="flavor-category-floral" class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-spa text-pink-500"></i>
+                        <h4 class="text-base font-bold text-primary">Floral</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="toggleFlavor('Jasmine', 'floral')" data-flavor="Jasmine" class="flavor-chip px-4 py-2 bg-pink-50 text-pink-700 rounded-full text-sm font-medium border border-pink-200">Jasmine</button>
+                        <button onclick="toggleFlavor('Rose', 'floral')" data-flavor="Rose" class="flavor-chip px-4 py-2 bg-pink-50 text-pink-700 rounded-full text-sm font-medium border border-pink-200">Rose</button>
+                        <button onclick="toggleFlavor('Lavender', 'floral')" data-flavor="Lavender" class="flavor-chip px-4 py-2 bg-purple-50 text-purple-700 rounded-full text-sm font-medium border border-purple-200">Lavender</button>
+                        <button onclick="toggleFlavor('Honeysuckle', 'floral')" data-flavor="Honeysuckle" class="flavor-chip px-4 py-2 bg-pink-50 text-pink-600 rounded-full text-sm font-medium border border-pink-200">Honeysuckle</button>
+                    </div>
+                </div>
+
+                <div id="flavor-category-sweet" class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-spoon text-yellow-500"></i>
+                        <h4 class="text-base font-bold text-primary">Sweet</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="toggleFlavor('Caramel', 'sweet')" data-flavor="Caramel" class="flavor-chip px-4 py-2 bg-yellow-50 text-yellow-700 rounded-full text-sm font-medium border border-yellow-200">Caramel</button>
+                        <button onclick="toggleFlavor('Vanilla', 'sweet')" data-flavor="Vanilla" class="flavor-chip px-4 py-2 bg-yellow-50 text-yellow-700 rounded-full text-sm font-medium border border-yellow-200">Vanilla</button>
+                        <button onclick="toggleFlavor('Honey', 'sweet')" data-flavor="Honey" class="flavor-chip px-4 py-2 bg-yellow-50 text-yellow-700 rounded-full text-sm font-medium border border-yellow-200">Honey</button>
+                        <button onclick="toggleFlavor('Maple', 'sweet')" data-flavor="Maple" class="flavor-chip px-4 py-2 bg-yellow-50 text-yellow-700 rounded-full text-sm font-medium border border-yellow-200">Maple</button>
+                        <button onclick="toggleFlavor('Butter', 'sweet')" data-flavor="Butter" class="flavor-chip px-4 py-2 bg-yellow-50 text-yellow-700 rounded-full text-sm font-medium border border-yellow-200">Butter</button>
+                        <button onclick="toggleFlavor('Brown Sugar', 'sweet')" data-flavor="Brown Sugar" class="flavor-chip px-4 py-2 bg-yellow-50 text-yellow-700 rounded-full text-sm font-medium border border-yellow-200">Brown Sugar</button>
+                    </div>
+                </div>
+
+                <div id="flavor-category-earthy" class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-leaf text-green-500"></i>
+                        <h4 class="text-base font-bold text-primary">Earthy</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="toggleFlavor('Forest Floor', 'earthy')" data-flavor="Forest Floor" class="flavor-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200">Forest Floor</button>
+                        <button onclick="toggleFlavor('Mushroom', 'earthy')" data-flavor="Mushroom" class="flavor-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200">Mushroom</button>
+                        <button onclick="toggleFlavor('Herbal', 'earthy')" data-flavor="Herbal" class="flavor-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200">Herbal</button>
+                        <button onclick="toggleFlavor('Tea', 'earthy')" data-flavor="Tea" class="flavor-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200">Tea</button>
+                        <button onclick="toggleFlavor('Wood', 'earthy')" data-flavor="Wood" class="flavor-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200">Wood</button>
+                    </div>
+                </div>
+
+                <div id="flavor-category-woody" class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-tree text-brown-500"></i>
+                        <h4 class="text-base font-bold text-primary">Woody</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="toggleFlavor('Oak', 'woody')" data-flavor="Oak" class="flavor-chip px-4 py-2 bg-brown-50 text-brown-700 rounded-full text-sm font-medium border border-brown-200">Oak</button>
+                        <button onclick="toggleFlavor('Cedar', 'woody')" data-flavor="Cedar" class="flavor-chip px-4 py-2 bg-brown-50 text-brown-700 rounded-full text-sm font-medium border border-brown-200">Cedar</button>
+                        <button onclick="toggleFlavor('Ash', 'woody')" data-flavor="Ash" class="flavor-chip px-4 py-2 bg-brown-50 text-brown-700 rounded-full text-sm font-medium border border-brown-200">Ash</button>
+                        <button onclick="toggleFlavor('Sandalwood', 'woody')" data-flavor="Sandalwood" class="flavor-chip px-4 py-2 bg-brown-50 text-brown-700 rounded-full text-sm font-medium border border-brown-200">Sandalwood</button>
+                        <button onclick="toggleFlavor('Rosewood', 'woody')" data-flavor="Rosewood" class="flavor-chip px-4 py-2 bg-brown-50 text-brown-700 rounded-full text-sm font-medium border border-brown-200">Rosewood</button>
+                    </div>
+                </div>
+
+                <div id="flavor-category-herbal" class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-leaf text-green-500"></i>
+                        <h4 class="text-base font-bold text-primary">Herbal</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="toggleFlavor('Peppermint', 'herbal')" data-flavor="Peppermint" class="flavor-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200">Peppermint</button>
+                        <button onclick="toggleFlavor('Spearmint', 'herbal')" data-flavor="Spearmint" class="flavor-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200">Spearmint</button>
+                        <button onclick="toggleFlavor('Eucalyptus', 'herbal')" data-flavor="Eucalyptus" class="flavor-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200">Eucalyptus</button>
+                        <button onclick="toggleFlavor('Cinnamon', 'herbal')" data-flavor="Cinnamon" class="flavor-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200">Cinnamon</button>
+                        <button onclick="toggleFlavor('Cardamom', 'herbal')" data-flavor="Cardamom" class="flavor-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200">Cardamom</button>
+                    </div>
+                </div>
+
+                <div id="flavor-category-bitter" class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-leaf text-green-500"></i>
+                        <h4 class="text-base font-bold text-primary">Bitter</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="toggleFlavor('Black Tea', 'bitter')" data-flavor="Black Tea" class="flavor-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200">Black Tea</button>
+                        <button onclick="toggleFlavor('Cocoa', 'bitter')" data-flavor="Cocoa" class="flavor-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200">Cocoa</button>
+                        <button onclick="toggleFlavor('Chocolate', 'bitter')" data-flavor="Chocolate" class="flavor-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200">Chocolate</button>
+                        <button onclick="toggleFlavor('Coffee', 'bitter')" data-flavor="Coffee" class="flavor-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200">Coffee</button>
+                    </div>
+                </div>
+
+                <div id="flavor-category-umami" class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-leaf text-green-500"></i>
+                        <h4 class="text-base font-bold text-primary">Umami</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="toggleFlavor('Soy Sauce', 'umami')" data-flavor="Soy Sauce" class="flavor-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200">Soy Sauce</button>
+                        <button onclick="toggleFlavor('Miso', 'umami')" data-flavor="Miso" class="flavor-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200">Miso</button>
+                        <button onclick="toggleFlavor('Nori', 'umami')" data-flavor="Nori" class="flavor-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200">Nori</button>
+                        <button onclick="toggleFlavor('Tofu', 'umami')" data-flavor="Tofu" class="flavor-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200">Tofu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Origin Selector Modal -->
+    <div id="origin-selector-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-end">
+        <div class="bg-white rounded-t-3xl w-full max-h-[85vh] overflow-hidden flex flex-col">
+            <div class="sticky top-0 bg-white border-b border-[#EEE] px-5 py-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-lg font-bold text-primary">Select Origin</h3>
+                    <button onclick="closeOriginSelector()" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#F8F5F2]">
+                        <i class="fa-solid fa-xmark text-primary text-xl"></i>
+                    </button>
+                </div>
+                <input type="text" id="origin-search" placeholder="Search origins..." class="w-full px-4 py-2 bg-[#F8F5F2] border border-[#EEE] rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-sm" oninput="filterOrigins()">
+            </div>
+            
+            <div class="overflow-y-auto flex-1 px-5 py-4 space-y-5">
+                <div class="origin-region" data-region="africa">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-mountain text-amber-600"></i>
+                        <h4 class="text-base font-bold text-primary">Africa</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="selectOrigin('Ethiopia')" class="origin-chip px-4 py-2 bg-amber-50 text-amber-700 rounded-full text-sm font-medium border border-amber-200 hover:bg-amber-600 hover:text-white transition-colors">Ethiopia</button>
+                        <button onclick="selectOrigin('Kenya')" class="origin-chip px-4 py-2 bg-amber-50 text-amber-700 rounded-full text-sm font-medium border border-amber-200 hover:bg-amber-600 hover:text-white transition-colors">Kenya</button>
+                        <button onclick="selectOrigin('Rwanda')" class="origin-chip px-4 py-2 bg-amber-50 text-amber-700 rounded-full text-sm font-medium border border-amber-200 hover:bg-amber-600 hover:text-white transition-colors">Rwanda</button>
+                        <button onclick="selectOrigin('Burundi')" class="origin-chip px-4 py-2 bg-amber-50 text-amber-700 rounded-full text-sm font-medium border border-amber-200 hover:bg-amber-600 hover:text-white transition-colors">Burundi</button>
+                        <button onclick="selectOrigin('Tanzania')" class="origin-chip px-4 py-2 bg-amber-50 text-amber-700 rounded-full text-sm font-medium border border-amber-200 hover:bg-amber-600 hover:text-white transition-colors">Tanzania</button>
+                        <button onclick="selectOrigin('Uganda')" class="origin-chip px-4 py-2 bg-amber-50 text-amber-700 rounded-full text-sm font-medium border border-amber-200 hover:bg-amber-600 hover:text-white transition-colors">Uganda</button>
+                        <button onclick="selectOrigin('D.R. Congo')" class="origin-chip px-4 py-2 bg-amber-50 text-amber-700 rounded-full text-sm font-medium border border-amber-200 hover:bg-amber-600 hover:text-white transition-colors">D.R. Congo</button>
+                        <button onclick="selectOrigin('Malawi')" class="origin-chip px-4 py-2 bg-amber-50 text-amber-700 rounded-full text-sm font-medium border border-amber-200 hover:bg-amber-600 hover:text-white transition-colors">Malawi</button>
+                    </div>
+                </div>
+
+                <div class="origin-region" data-region="middle-east">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-mosque text-purple-600"></i>
+                        <h4 class="text-base font-bold text-primary">Middle East</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="selectOrigin('Yemen')" class="origin-chip px-4 py-2 bg-purple-50 text-purple-700 rounded-full text-sm font-medium border border-purple-200 hover:bg-purple-600 hover:text-white transition-colors">Yemen</button>
+                    </div>
+                </div>
+
+                <div class="origin-region" data-region="asia-pacific">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-torii-gate text-blue-600"></i>
+                        <h4 class="text-base font-bold text-primary">Asia-Pacific</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="selectOrigin('Indonesia')" class="origin-chip px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors">Indonesia</button>
+                        <button onclick="selectOrigin('Sumatra')" class="origin-chip px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors">Sumatra</button>
+                        <button onclick="selectOrigin('Java')" class="origin-chip px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors">Java</button>
+                        <button onclick="selectOrigin('Sulawesi')" class="origin-chip px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors">Sulawesi</button>
+                        <button onclick="selectOrigin('Papua New Guinea')" class="origin-chip px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors">Papua New Guinea</button>
+                        <button onclick="selectOrigin('India')" class="origin-chip px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors">India</button>
+                        <button onclick="selectOrigin('Vietnam')" class="origin-chip px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors">Vietnam</button>
+                        <button onclick="selectOrigin('China')" class="origin-chip px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors">China</button>
+                    </div>
+                </div>
+
+                <div class="origin-region" data-region="central-america">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-volcano text-green-600"></i>
+                        <h4 class="text-base font-bold text-primary">Central America</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="selectOrigin('Guatemala')" class="origin-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200 hover:bg-green-600 hover:text-white transition-colors">Guatemala</button>
+                        <button onclick="selectOrigin('Honduras')" class="origin-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200 hover:bg-green-600 hover:text-white transition-colors">Honduras</button>
+                        <button onclick="selectOrigin('El Salvador')" class="origin-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200 hover:bg-green-600 hover:text-white transition-colors">El Salvador</button>
+                        <button onclick="selectOrigin('Costa Rica')" class="origin-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200 hover:bg-green-600 hover:text-white transition-colors">Costa Rica</button>
+                        <button onclick="selectOrigin('Nicaragua')" class="origin-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200 hover:bg-green-600 hover:text-white transition-colors">Nicaragua</button>
+                        <button onclick="selectOrigin('Panama')" class="origin-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200 hover:bg-green-600 hover:text-white transition-colors">Panama</button>
+                        <button onclick="selectOrigin('Mexico')" class="origin-chip px-4 py-2 bg-green-50 text-green-700 rounded-full text-sm font-medium border border-green-200 hover:bg-green-600 hover:text-white transition-colors">Mexico</button>
+                    </div>
+                </div>
+
+                <div class="origin-region" data-region="south-america">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-leaf text-emerald-600"></i>
+                        <h4 class="text-base font-bold text-primary">South America</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="selectOrigin('Colombia')" class="origin-chip px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-medium border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors">Colombia</button>
+                        <button onclick="selectOrigin('Brazil')" class="origin-chip px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-medium border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors">Brazil</button>
+                        <button onclick="selectOrigin('Peru')" class="origin-chip px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-medium border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors">Peru</button>
+                        <button onclick="selectOrigin('Bolivia')" class="origin-chip px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-medium border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors">Bolivia</button>
+                        <button onclick="selectOrigin('Ecuador')" class="origin-chip px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-medium border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors">Ecuador</button>
+                        <button onclick="selectOrigin('Venezuela')" class="origin-chip px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-medium border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors">Venezuela</button>
+                    </div>
+                </div>
+
+                <div class="origin-region" data-region="caribbean">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-umbrella-beach text-cyan-600"></i>
+                        <h4 class="text-base font-bold text-primary">Caribbean</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="selectOrigin('Jamaica')" class="origin-chip px-4 py-2 bg-cyan-50 text-cyan-700 rounded-full text-sm font-medium border border-cyan-200 hover:bg-cyan-600 hover:text-white transition-colors">Jamaica</button>
+                        <button onclick="selectOrigin('Dominican Republic')" class="origin-chip px-4 py-2 bg-cyan-50 text-cyan-700 rounded-full text-sm font-medium border border-cyan-200 hover:bg-cyan-600 hover:text-white transition-colors">Dominican Republic</button>
+                        <button onclick="selectOrigin('Haiti')" class="origin-chip px-4 py-2 bg-cyan-50 text-cyan-700 rounded-full text-sm font-medium border border-cyan-200 hover:bg-cyan-600 hover:text-white transition-colors">Haiti</button>
+                    </div>
+                </div>
+
+                <div class="border-t border-[#EEE] pt-4">
+                    <button onclick="addCustomOrigin()" class="w-full py-3 bg-[#F8F5F2] border-2 border-dashed border-accent text-accent font-semibold rounded-xl hover:bg-accent hover:text-white transition-colors">
+                        <i class="fa-solid fa-plus mr-2"></i>Add Custom Origin
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Variety Selector Modal -->
+    <div id="variety-selector-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-end">
+        <div class="bg-white rounded-t-3xl w-full max-h-[85vh] overflow-hidden flex flex-col">
+            <div class="sticky top-0 bg-white border-b border-[#EEE] px-5 py-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-lg font-bold text-primary">Select Variety</h3>
+                    <button onclick="closeVarietySelector()" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#F8F5F2]">
+                        <i class="fa-solid fa-xmark text-primary text-xl"></i>
+                    </button>
+                </div>
+                <input type="text" id="variety-search" placeholder="Search varieties..." class="w-full px-4 py-2 bg-[#F8F5F2] border border-[#EEE] rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-sm" oninput="filterVarieties()">
+            </div>
+            
+            <div class="overflow-y-auto flex-1 px-5 py-4 space-y-5">
+                <div class="variety-region" data-region="brazil">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-leaf text-emerald-600"></i>
+                        <h4 class="text-base font-bold text-primary">Brazil</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="selectVariety('Caturra')" class="variety-chip px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-medium border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors">Caturra</button>
+                        <button onclick="selectVariety('Catuai')" class="variety-chip px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-medium border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors">Catuai</button>
+                        <button onclick="selectVariety('IAC')" class="variety-chip px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-medium border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors">IAC</button>
+                        <button onclick="selectVariety('Savanna')" class="variety-chip px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-medium border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors">Savanna</button>
+                        <button onclick="selectVariety('Savanna')" class="variety-chip px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-medium border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors">Savanna</button>
+                    </div>
+                </div>
+
+                <div class="variety-region" data-region="colombia">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-leaf text-emerald-600"></i>
+                        <h4 class="text-base font-bold text-primary">Colombia</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="selectVariety('Bourbon')" class="variety-chip px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-medium border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors">Bourbon</button>
+                        <button onclick="selectVariety('Geisha')" class="variety-chip px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-medium border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors">Geisha</button>
+                        <button onclick="selectVariety('Typica')" class="variety-chip px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-medium border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors">Typica</button>
+                        <button onclick="selectVariety('Caturra')" class="variety-chip px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-medium border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors">Caturra</button>
+                        <button onclick="selectVariety('Catuai')" class="variety-chip px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-medium border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors">Catuai</button>
+                    </div>
+                </div>
+
+                <div class="variety-region" data-region="indonesia">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-torii-gate text-blue-600"></i>
+                        <h4 class="text-base font-bold text-primary">Indonesia</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="selectVariety('Sumatra')" class="variety-chip px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors">Sumatra</button>
+                        <button onclick="selectVariety('Java')" class="variety-chip px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors">Java</button>
+                        <button onclick="selectVariety('Sulawesi')" class="variety-chip px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors">Sulawesi</button>
+                        <button onclick="selectVariety('Papua New Guinea')" class="variety-chip px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors">Papua New Guinea</button>
+                        <button onclick="selectVariety('India')" class="variety-chip px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors">India</button>
+                    </div>
+                </div>
+
+                <div class="variety-region" data-region="asia-pacific">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-torii-gate text-blue-600"></i>
+                        <h4 class="text-base font-bold text-primary">Asia-Pacific</h4>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="selectVariety('Caturra')" class="variety-chip px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors">Caturra</button>
+                        <button onclick="selectVariety('Catuai')" class="variety-chip px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors">Catuai</button>
+                        <button onclick="selectVariety('IAC')" class="variety-chip px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors">IAC</button>
+                        <button onclick="selectVariety('Savanna')" class="variety-chip px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors">Savanna</button>
+                        <button onclick="selectVariety('Savanna')" class="variety-chip px-4 py-2 bg-blue-50 text-blue-700 rounded-full text-sm font-medium border border-blue-200 hover:bg-blue-600 hover:text-white transition-colors">Savanna</button>
+                    </div>
+                </div>
+
+                <div class="border-t border-[#EEE] pt-4">
+                    <button onclick="addCustomVariety()" class="w-full py-3 bg-[#F8F5F2] border-2 border-dashed border-accent text-accent font-semibold rounded-xl hover:bg-accent hover:text-white transition-colors">
+                        <i class="fa-solid fa-plus mr-2"></i>Add Custom Variety
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedRoast = null;
+        let selectedGroupRoast = null;
+        let currentMode = 'solo';
+        let coffeeCards = [];
+
+        function switchMode(mode) {
+            currentMode = mode;
+            const soloBtn = document.getElementById('solo-btn');
+            const groupBtn = document.getElementById('group-btn');
+            const soloContent = document.getElementById('solo-content');
+            const groupContent = document.getElementById('group-content');
+            const ctaSection = document.getElementById('cta-section');
+            const groupCtaSection = document.getElementById('group-cta-section');
+            const headerTitle = document.querySelector('#header h1');
+
+            if (mode === 'solo') {
+                soloBtn.classList.add('bg-accent', 'text-white');
+                soloBtn.classList.remove('text-primary');
+                groupBtn.classList.remove('bg-accent', 'text-white');
+                groupBtn.classList.add('text-primary');
+                soloContent.classList.remove('hidden');
+                groupContent.classList.add('hidden');
+                ctaSection.classList.remove('hidden');
+                groupCtaSection.classList.add('hidden');
+                headerTitle.textContent = 'Create Solo Session';
+            } else {
+                groupBtn.classList.add('bg-accent', 'text-white');
+                groupBtn.classList.remove('text-primary');
+                soloBtn.classList.remove('bg-accent', 'text-white');
+                soloBtn.classList.add('text-primary');
+                groupContent.classList.remove('hidden');
+                soloContent.classList.add('hidden');
+                groupCtaSection.classList.remove('hidden');
+                ctaSection.classList.add('hidden');
+                headerTitle.textContent = 'Create Group Session';
+            }
+        }
+
+        function validateForm() {
+            const coffeeName = document.getElementById('coffee-name').value.trim();
+            const startBtn = document.getElementById('start-btn');
+            startBtn.disabled = !coffeeName;
+        }
+
+        function validateGroupForm() {
+            const coffeeName = document.getElementById('group-coffee-name').value.trim();
+            const createBtn = document.getElementById('create-group-btn');
+            createBtn.disabled = !coffeeName;
+        }
+
+        function selectRoast(index, level) {
+            selectedRoast = level;
+            document.querySelectorAll('.roast-btn').forEach(btn => {
+                btn.classList.remove('border-accent', 'bg-accent', 'text-white');
+                btn.classList.add('bg-[#F8F5F2]', 'text-primary');
+            });
+            event.target.classList.add('border-accent', 'bg-accent', 'text-white');
+            event.target.classList.remove('bg-[#F8F5F2]', 'text-primary');
+        }
+
+        function selectGroupRoast(level) {
+            selectedGroupRoast = level;
+            document.querySelectorAll('.group-roast-btn').forEach(btn => {
+                btn.classList.remove('border-accent', 'bg-accent', 'text-white');
+                btn.classList.add('bg-[#F8F5F2]', 'text-primary');
+            });
+            event.target.classList.add('border-accent', 'bg-accent', 'text-white');
+            event.target.classList.remove('bg-[#F8F5F2]', 'text-primary');
+        }
+
+        function handlePhotoUpload(event, index) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById(`preview-img-${index}`).src = e.target.result;
+                    document.getElementById(`photo-upload-area-${index}`).classList.add('hidden');
+                    document.getElementById(`photo-preview-${index}`).classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handleGroupPhotoUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('group-preview-img').src = e.target.result;
+                    document.getElementById('group-photo-upload-area').classList.add('hidden');
+                    document.getElementById('group-photo-preview').classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function removePhoto(index) {
+            document.getElementById(`photo-input-${index}`).value = '';
+            document.getElementById(`photo-upload-area-${index}`).classList.remove('hidden');
+            document.getElementById(`photo-preview-${index}`).classList.add('hidden');
+        }
+
+        function removeGroupPhoto() {
+            document.getElementById('group-photo-input').value = '';
+            document.getElementById('group-photo-upload-area').classList.remove('hidden');
+            document.getElementById('group-photo-preview').classList.add('hidden');
+        }
+
+        function toggleAdvanced() {
+            const content = document.getElementById('advanced-content');
+            const icon = document.getElementById('advanced-icon');
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        function toggleGroupAdvanced() {
+            const content = document.getElementById('group-advanced-content');
+            const icon = document.getElementById('group-advanced-icon');
+            content.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        function toggleHelp() {
+            const modal = document.getElementById('help-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        function startSession() {
+            const coffeeName = document.getElementById('coffee-name').value.trim();
+            if (coffeeName) {
+                alert('Starting solo tasting session for: ' + coffeeName);
+                // Navigate to tasting interface
+            }
+        }
+
+        function createGroupSession() {
+            const coffeeName = document.getElementById('group-coffee-name').value.trim();
+            if (coffeeName) {
+                // Generate random join code
+                const joinCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+                alert('Group session created!\nJoin Code: ' + joinCode);
+                // Navigate to group session interface
+            }
+        }
+
+        function openContactPicker() {
+            // Mock participants for demo
+            const participants = [
+                { name: 'Sarah Chen', avatar: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-1.jpg' },
+                { name: 'Mike Torres', avatar: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-2.jpg' },
+                { name: 'Emma Wilson', avatar: 'https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-5.jpg' }
+            ];
+            
+            const participantsList = document.getElementById('participants-list');
+            participantsList.innerHTML = '';
+            
+            participants.forEach(participant => {
+                const participantEl = document.createElement('div');
+                participantEl.className = 'flex items-center justify-between p-3 bg-[#F8F5F2] rounded-xl';
+                participantEl.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <img src="${participant.avatar}" alt="${participant.name}" class="w-10 h-10 rounded-full object-cover">
+                        <span class="text-sm font-medium text-foreground">${participant.name}</span>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-destructive">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                `;
+                participantsList.appendChild(participantEl);
+            });
+        }
+
+        function addCoffeeCard() {
+            const coffeeIndex = coffeeCards.length;
+            const coffeeCard = document.createElement('div');
+            coffeeCard.className = 'coffee-card bg-white rounded-2xl p-6 shadow-md space-y-5';
+            coffeeCard.setAttribute('data-coffee-index', coffeeIndex);
+            
+            coffeeCard.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-bold text-primary">Coffee Details</h2>
+                    <button onclick="removeCoffeeCard(${coffeeIndex})" class="hidden text-destructive text-sm font-medium">
+                        <i class="fa-solid fa-trash mr-1"></i>Remove
+                    </button>
+                </div>
+                
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-primary">Coffee Name <span class="text-accent">*</span></label>
+                    <input type="text" data-field="coffee-name" placeholder="Enter coffee name" class="w-full px-4 py-3 bg-[#F8F5F2] border border-[#EEE] rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-foreground" oninput="validateForm()">
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-primary">Roaster <span class="text-sm text-muted-foreground font-normal">(Optional)</span></label>
+                    <input type="text" data-field="roaster" placeholder="Enter roaster name" class="w-full px-4 py-3 bg-[#F8F5F2] border border-[#EEE] rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-foreground">
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-primary">Variety <span class="text-sm text-muted-foreground font-normal">(Optional)</span></label>
+                    <input type="text" data-field="variety" placeholder="e.g., Bourbon, Geisha, Typica" class="w-full px-4 py-3 bg-[#F8F5F2] border border-[#EEE] rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-foreground">
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-primary">Origin <span class="text-sm text-muted-foreground font-normal">(Optional)</span></label>
+                    <input type="text" data-field="origin" placeholder="e.g., Ethiopia, Colombia" class="w-full px-4 py-3 bg-[#F8F5F2] border border-[#EEE] rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-foreground">
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-primary">Price per kg <span class="text-sm text-muted-foreground font-normal">(Optional)</span></label>
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
+                        <input type="number" data-field="price" placeholder="0.00" step="0.01" min="0" class="w-full pl-8 pr-4 py-3 bg-[#F8F5F2] border border-[#EEE] rounded-xl focus:outline-none focus:ring-2 focus:ring-accent text-foreground">
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-primary">Roast Level <span class="text-accent">*</span></label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="selectRoast(${coffeeIndex}, 'light')" data-roast="light" class="roast-btn py-3 px-2 bg-[#F8F5F2] border border-[#EEE] rounded-xl text-sm font-medium text-primary hover:border-accent transition-colors">Light</button>
+                        <button onclick="selectRoast(${coffeeIndex}, 'medium')" data-roast="medium" class="roast-btn py-3 px-2 bg-[#F8F5F2] border border-[#EEE] rounded-xl text-sm font-medium text-primary hover:border-accent transition-colors">Medium</button>
+                        <button onclick="selectRoast(${coffeeIndex}, 'dark')" data-roast="dark" class="roast-btn py-3 px-2 bg-[#F8F5F2] border border-[#EEE] rounded-xl text-sm font-medium text-primary hover:border-accent transition-colors">Dark</button>
+                        <button onclick="selectRoast(${coffeeIndex}, 'unknown')" data-roast="unknown" class="roast-btn py-3 px-2 bg-[#F8F5F2] border border-[#EEE] rounded-xl text-sm font-medium text-primary hover:border-accent transition-colors">Unknown</button>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-primary">Add Photo <span class="text-sm text-muted-foreground font-normal">(Optional)</span></label>
+                    <div class="photo-upload-area border-2 border-dashed border-[#EEE] rounded-xl p-6 text-center cursor-pointer hover:border-accent transition-colors" onclick="this.querySelector('input').click()">
+                        <i class="fa-solid fa-camera text-4xl text-secondary mb-3"></i>
+                        <p class="text-sm text-muted-foreground font-medium">Tap to add photo</p>
+                        <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, ${coffeeIndex})">
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-sm font-semibold text-primary">Flavor Profile <span class="text-sm text-muted-foreground font-normal">(Optional)</span></label>
+                        <button onclick="openFlavorSelector(${coffeeIndex})" class="text-accent text-sm font-medium flex items-center gap-1">
+                            <i class="fa-solid fa-plus"></i> Add Flavors
+                        </button>
+                    </div>
+                    <div id="selected-flavors-${coffeeIndex}" class="flex flex-wrap gap-2 min-h-[40px] p-3 bg-[#F8F5F2] rounded-xl">
+                        <p class="text-sm text-muted-foreground italic">No flavors selected</p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('coffees-container').appendChild(coffeeCard);
+            coffeeCards.push(coffeeCard);
+            
+            // Update the remove button visibility
+            const removeBtn = coffeeCard.querySelector('button');
+            removeBtn.classList.remove('hidden');
+        }
+
+        function removeCoffeeCard(index) {
+            if (confirm('Are you sure you want to remove this coffee?')) {
+                const coffeeCard = coffeeCards[index];
+                coffeeCard.remove();
+                coffeeCards.splice(index, 1);
+                
+                // Update the remove button visibility
+                const removeBtn = coffeeCard.querySelector('button');
+                removeBtn.classList.add('hidden');
+            }
+        }
+
+        function openFlavorSelector(index) {
+            const modal = document.getElementById('flavor-selector-modal');
+            const flavorContainer = document.getElementById(`selected-flavors-${index}`);
+            
+            // Clear existing flavors
+            flavorContainer.innerHTML = '';
+            
+            // Add placeholder
+            const placeholder = document.createElement('p');
+            placeholder.className = 'text-sm text-muted-foreground italic';
+            placeholder.textContent = 'No flavors selected';
+            flavorContainer.appendChild(placeholder);
+            
+            // Show modal
+            modal.classList.remove('hidden');
+        }
+
+        function closeFlavorSelector() {
+            const modal = document.getElementById('flavor-selector-modal');
+            modal.classList.add('hidden');
+        }
+
+        function toggleFlavor(flavor, category) {
+            const flavorContainer = document.getElementById(`selected-flavors-${index}`);
+            const flavorChip = document.querySelector(`[data-flavor="${flavor}"]`);
+            
+            if (flavorChip) {
+                const isAlreadySelected = flavorContainer.querySelector(`[data-flavor="${flavor}"]`);
+                if (isAlreadySelected) {
+                    isAlreadySelected.remove();
+                } else {
+                    flavorContainer.appendChild(flavorChip);
+                }
+            }
+        }
+
+        function openVarietySelector(index) {
+            const modal = document.getElementById('variety-selector-modal');
+            const varietyContainer = document.getElementById(`selected-variety-${index}`);
+            
+            // Clear existing varieties
+            varietyContainer.innerHTML = '';
+            
+            // Add placeholder
+            const placeholder = document.createElement('p');
+            placeholder.className = 'text-sm text-muted-foreground italic';
+            placeholder.textContent = 'No varieties selected';
+            varietyContainer.appendChild(placeholder);
+            
+            // Show modal
+            modal.classList.remove('hidden');
+        }
+
+        function closeVarietySelector() {
+            const modal = document.getElementById('variety-selector-modal');
+            modal.classList.add('hidden');
+        }
+
+        function selectVariety(variety) {
+            const varietyContainer = document.getElementById(`selected-variety-${index}`);
+            const varietyChip = document.querySelector(`[data-variety="${variety}"]`);
+            
+            if (varietyChip) {
+                const isAlreadySelected = varietyContainer.querySelector(`[data-variety="${variety}"]`);
+                if (isAlreadySelected) {
+                    isAlreadySelected.remove();
+                } else {
+                    varietyContainer.appendChild(varietyChip);
+                }
+            }
+        }
+
+        function openOriginSelector(index) {
+            const modal = document.getElementById('origin-selector-modal');
+            const originContainer = document.getElementById(`selected-origin-${index}`);
+            
+            // Clear existing origins
+            originContainer.innerHTML = '';
+            
+            // Add placeholder
+            const placeholder = document.createElement('p');
+            placeholder.className = 'text-sm text-muted-foreground italic';
+            placeholder.textContent = 'No origins selected';
+            originContainer.appendChild(placeholder);
+            
+            // Show modal
+            modal.classList.remove('hidden');
+        }
+
+        function closeOriginSelector() {
+            const modal = document.getElementById('origin-selector-modal');
+            modal.classList.add('hidden');
+        }
+
+        function selectOrigin(origin) {
+            const originContainer = document.getElementById(`selected-origin-${index}`);
+            const originChip = document.querySelector(`[data-origin="${origin}"]`);
+            
+            if (originChip) {
+                const isAlreadySelected = originContainer.querySelector(`[data-origin="${origin}"]`);
+                if (isAlreadySelected) {
+                    isAlreadySelected.remove();
+                } else {
+                    originContainer.appendChild(originChip);
+                }
+            }
+        }
+
+        function filterOrigins() {
+            const search = document.getElementById('origin-search').value.toLowerCase();
+            const originChips = document.querySelectorAll('.origin-chip');
+            
+            originChips.forEach(chip => {
+                const text = chip.textContent.toLowerCase();
+                chip.style.display = text.includes(search) ? 'block' : 'none';
+            });
+        }
+
+        function filterVarieties() {
+            const search = document.getElementById('variety-search').value.toLowerCase();
+            const varietyChips = document.querySelectorAll('.variety-chip');
+            
+            varietyChips.forEach(chip => {
+                const text = chip.textContent.toLowerCase();
+                chip.style.display = text.includes(search) ? 'block' : 'none';
+            });
+        }
+
+        function addCustomOrigin() {
+            const originName = prompt('Enter custom origin name:');
+            if (originName && originName.trim()) {
+                const originChip = document.createElement('button');
+                originChip.className = 'origin-chip px-4 py-2 bg-amber-50 text-amber-700 rounded-full text-sm font-medium border border-amber-200 hover:bg-amber-600 hover:text-white transition-colors';
+                originChip.textContent = originName;
+                originChip.onclick = () => selectOrigin(originName);
+                originChip.dataset.origin = originName;
+                
+                const originContainer = document.getElementById(`selected-origin-${index}`);
+                originContainer.appendChild(originChip);
+            }
+        }
+
+        function addCustomVariety() {
+            const varietyName = prompt('Enter custom variety name:');
+            if (varietyName && varietyName.trim()) {
+                const varietyChip = document.createElement('button');
+                varietyChip.className = 'variety-chip px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-medium border border-emerald-200 hover:bg-emerald-600 hover:text-white transition-colors';
+                varietyChip.textContent = varietyName;
+                varietyChip.onclick = () => selectVariety(varietyName);
+                varietyChip.dataset.variety = varietyName;
+                
+                const varietyContainer = document.getElementById(`selected-variety-${index}`);
+                varietyContainer.appendChild(varietyChip);
+            }
+        }
+    </script>
+</body>
+</html>

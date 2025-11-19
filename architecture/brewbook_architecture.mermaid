@@ -1,0 +1,407 @@
+classDiagram
+    %% ============================================
+    %% DOMAIN LAYER - Core Business Logic
+    %% ============================================
+    
+    %% Entities
+    class Coffee {
+        -String id
+        -String name
+        -String roaster
+        -List~String~ varieties
+        -List~String~ origins
+        -RoastLevel roastLevel
+        -Money pricePerKg
+        -String photoUrl
+        -List~FlavorAttribute~ flavorProfile
+        +validate() bool
+    }
+    
+    class TastingSession {
+        -String id
+        -String name
+        -SessionType type
+        -String hostId
+        -List~Coffee~ coffees
+        -SessionStatus status
+        -DateTime createdAt
+        -BrewSettings brewSettings
+        +canJoin() bool
+        +isComplete() bool
+        +start()
+        +finish()
+    }
+    
+    class TastingNote {
+        -String id
+        -String sessionId
+        -String coffeeId
+        -String userId
+        -Map~Attribute Rating~ ratings
+        -String impressionText
+        -DateTime createdAt
+        +calculateAverageScore() float
+        +isComplete() bool
+    }
+    
+    class User {
+        -String id
+        -String email
+        -String displayName
+        -UserPreferences preferences
+        +hasCompletedSession(sessionId) bool
+    }
+    
+    class Rating {
+        -AttributeType attribute
+        -int value
+        -ScaleDescriptor scale
+        +isValid() bool
+    }
+    
+    %% Value Objects
+    class Money {
+        -float amount
+        -Currency currency
+        +format() String
+    }
+    
+    class BrewSettings {
+        -Temperature waterTemp
+        -String grindSize
+        -BrewRatio ratio
+        -bool blindTastingMode
+    }
+    
+    class SessionCode {
+        -String code
+        -DateTime expiresAt
+        +isValid() bool
+        +generate() String
+    }
+    
+    class FlavorAttribute {
+        -FlavorCategory category
+        -String name
+    }
+    
+    %% Enums
+    class SessionType {
+        <<enumeration>>
+        SOLO
+        GROUP
+    }
+    
+    class SessionStatus {
+        <<enumeration>>
+        CREATED
+        IN_PROGRESS
+        COMPLETED
+    }
+    
+    class RoastLevel {
+        <<enumeration>>
+        LIGHT
+        MEDIUM
+        DARK
+        UNKNOWN
+    }
+    
+    class AttributeType {
+        <<enumeration>>
+        FRAGRANCE
+        AROMA
+        FLAVOR
+        AFTERTASTE
+        MOUTHFEEL
+        IMPRESSION
+        ACIDITY
+        SWEETNESS
+    }
+    
+    %% ============================================
+    %% DOMAIN SERVICES & INTERFACES
+    %% ============================================
+    
+    class ISessionRepository {
+        <<interface>>
+        +create(session) TastingSession
+        +findById(id) TastingSession
+        +update(session) TastingSession
+        +delete(id) bool
+        +findByCode(code) TastingSession
+    }
+    
+    class ITastingNoteRepository {
+        <<interface>>
+        +create(note) TastingNote
+        +findBySessionAndUser(sessionId, userId) List~TastingNote~
+        +findBySession(sessionId) List~TastingNote~
+        +update(note) TastingNote
+    }
+    
+    class IUserRepository {
+        <<interface>>
+        +create(user) User
+        +findById(id) User
+        +findByEmail(email) User
+        +update(user) User
+    }
+    
+    class IAuthenticationService {
+        <<interface>>
+        +signIn(email, password) AuthResult
+        +signUp(email, password) AuthResult
+        +signInWithGoogle() AuthResult
+        +signOut()
+        +resetPassword(email)
+    }
+    
+    class IQRCodeGenerator {
+        <<interface>>
+        +generate(data) String
+    }
+    
+    class IQRCodeScanner {
+        <<interface>>
+        +scan() Observable~String~
+    }
+    
+    class IImageCompressor {
+        <<interface>>
+        +compress(image, quality) CompressedImage
+    }
+    
+    %% Domain Services
+    class SessionCodeGenerator {
+        -ISessionRepository repository
+        +generateUniqueCode() SessionCode
+        -validateUniqueness(code) bool
+    }
+    
+    class SessionScoreCalculator {
+        +calculateAverageScore(note) float
+        +calculateAggregatedScores(notes) Map~AttributeType float~
+        +identifyTopCoffee(session, notes) Coffee
+    }
+    
+    class SessionValidator {
+        +validateCoffeeDetails(coffee) ValidationResult
+        +validateTastingNote(note) ValidationResult
+        +validateSessionStart(session) ValidationResult
+    }
+    
+    %% ============================================
+    %% USE CASES / APPLICATION LAYER
+    %% ============================================
+    
+    class CreateSessionUseCase {
+        -ISessionRepository sessionRepo
+        -SessionCodeGenerator codeGenerator
+        -SessionValidator validator
+        +execute(request) CreateSessionResponse
+    }
+    
+    class JoinSessionUseCase {
+        -ISessionRepository sessionRepo
+        -IUserRepository userRepo
+        +execute(code, userId) JoinSessionResponse
+    }
+    
+    class StartSessionUseCase {
+        -ISessionRepository sessionRepo
+        +execute(sessionId, userId) StartSessionResponse
+    }
+    
+    class SubmitTastingNoteUseCase {
+        -ITastingNoteRepository noteRepo
+        -SessionValidator validator
+        +execute(request) SubmitNoteResponse
+    }
+    
+    class CompleteSessionUseCase {
+        -ISessionRepository sessionRepo
+        -ITastingNoteRepository noteRepo
+        +execute(sessionId, userId) CompleteSessionResponse
+    }
+    
+    class GetSessionResultsUseCase {
+        -ISessionRepository sessionRepo
+        -ITastingNoteRepository noteRepo
+        -SessionScoreCalculator calculator
+        +execute(sessionId, userId) SessionResultsResponse
+    }
+    
+    class AuthenticateUserUseCase {
+        -IAuthenticationService authService
+        -IUserRepository userRepo
+        +execute(credentials) AuthResponse
+    }
+    
+    %% ============================================
+    %% PRESENTATION LAYER
+    %% ============================================
+    
+    class AuthViewModel {
+        -AuthenticateUserUseCase authUseCase
+        -Observable~AuthState~ authState
+        +signIn(email, password)
+        +signUp(email, password)
+        +signInWithGoogle()
+    }
+    
+    class CreateSessionViewModel {
+        -CreateSessionUseCase createUseCase
+        -IImageCompressor imageCompressor
+        -Observable~SessionCreationState~ state
+        +setCoffeeDetails(coffee)
+        +addFlavors(flavors)
+        +uploadPhoto(image)
+        +createSession()
+    }
+    
+    class JoinSessionViewModel {
+        -JoinSessionUseCase joinUseCase
+        -IQRCodeScanner qrScanner
+        -Observable~JoinState~ state
+        +scanQRCode()
+        +enterManualCode(code)
+        +joinSession()
+    }
+    
+    class TastingSessionViewModel {
+        -SubmitTastingNoteUseCase submitNoteUseCase
+        -CompleteSessionUseCase completeUseCase
+        -Observable~TastingState~ state
+        +setRating(attribute, value)
+        +setImpression(text)
+        +saveAndContinue()
+        +finishSession()
+    }
+    
+    class SessionResultsViewModel {
+        -GetSessionResultsUseCase resultsUseCase
+        -Observable~ResultsState~ state
+        +loadResults()
+        +getRadarChartData() RadarChartData
+    }
+    
+    class QRDisplayViewModel {
+        -StartSessionUseCase startUseCase
+        -IQRCodeGenerator qrGenerator
+        -Observable~QRDisplayState~ state
+        +generateQRCode()
+        +startSession()
+    }
+    
+    %% ============================================
+    %% INFRASTRUCTURE LAYER
+    %% ============================================
+    
+    class SupabaseSessionRepository {
+        -SupabaseClient client
+        +create(session) TastingSession
+        +findById(id) TastingSession
+        +update(session) TastingSession
+        +delete(id) bool
+        +findByCode(code) TastingSession
+    }
+    
+    class SupabaseTastingNoteRepository {
+        -SupabaseClient client
+        +create(note) TastingNote
+        +findBySessionAndUser(sessionId, userId) List~TastingNote~
+        +findBySession(sessionId) List~TastingNote~
+        +update(note) TastingNote
+    }
+    
+    class SupabaseUserRepository {
+        -SupabaseClient client
+        +create(user) User
+        +findById(id) User
+        +findByEmail(email) User
+        +update(user) User
+    }
+    
+    class SupabaseAuthenticationService {
+        -SupabaseClient client
+        +signIn(email, password) AuthResult
+        +signUp(email, password) AuthResult
+        +signInWithGoogle() AuthResult
+        +signOut()
+        +resetPassword(email)
+    }
+    
+    class ZXingQRCodeGenerator {
+        +generate(data) String
+    }
+    
+    class ZXingQRCodeScanner {
+        -Camera camera
+        +scan() Observable~String~
+    }
+    
+    class ImageCompressorImpl {
+        +compress(image, quality) CompressedImage
+    }
+    
+    %% ============================================
+    %% RELATIONSHIPS
+    %% ============================================
+    
+    %% Domain Relationships
+    TastingSession *-- Coffee : contains
+    TastingSession *-- BrewSettings : has
+    TastingSession *-- SessionCode : has
+    TastingNote *-- Rating : contains
+    Coffee *-- FlavorAttribute : has
+    Coffee *-- Money : has
+    User o-- TastingSession : participates
+    
+    %% Use Case Dependencies
+    CreateSessionUseCase ..> ISessionRepository : uses
+    CreateSessionUseCase ..> SessionCodeGenerator : uses
+    CreateSessionUseCase ..> SessionValidator : uses
+    
+    JoinSessionUseCase ..> ISessionRepository : uses
+    JoinSessionUseCase ..> IUserRepository : uses
+    
+    StartSessionUseCase ..> ISessionRepository : uses
+    
+    SubmitTastingNoteUseCase ..> ITastingNoteRepository : uses
+    SubmitTastingNoteUseCase ..> SessionValidator : uses
+    
+    CompleteSessionUseCase ..> ISessionRepository : uses
+    CompleteSessionUseCase ..> ITastingNoteRepository : uses
+    
+    GetSessionResultsUseCase ..> ISessionRepository : uses
+    GetSessionResultsUseCase ..> ITastingNoteRepository : uses
+    GetSessionResultsUseCase ..> SessionScoreCalculator : uses
+    
+    AuthenticateUserUseCase ..> IAuthenticationService : uses
+    AuthenticateUserUseCase ..> IUserRepository : uses
+    
+    %% ViewModel Dependencies
+    AuthViewModel ..> AuthenticateUserUseCase : uses
+    CreateSessionViewModel ..> CreateSessionUseCase : uses
+    CreateSessionViewModel ..> IImageCompressor : uses
+    JoinSessionViewModel ..> JoinSessionUseCase : uses
+    JoinSessionViewModel ..> IQRCodeScanner : uses
+    TastingSessionViewModel ..> SubmitTastingNoteUseCase : uses
+    TastingSessionViewModel ..> CompleteSessionUseCase : uses
+    SessionResultsViewModel ..> GetSessionResultsUseCase : uses
+    QRDisplayViewModel ..> StartSessionUseCase : uses
+    QRDisplayViewModel ..> IQRCodeGenerator : uses
+    
+    %% Infrastructure Implementations
+    FirebaseSessionRepository ..|> ISessionRepository : implements
+    FirebaseTastingNoteRepository ..|> ITastingNoteRepository : implements
+    FirebaseUserRepository ..|> IUserRepository : implements
+    FirebaseAuthenticationService ..|> IAuthenticationService : implements
+    ZXingQRCodeGenerator ..|> IQRCodeGenerator : implements
+    ZXingQRCodeScanner ..|> IQRCodeScanner : implements
+    ImageCompressorImpl ..|> IImageCompressor : implements
+    
+    %% Domain Service Dependencies
+    SessionCodeGenerator ..> ISessionRepository : uses
+    SessionScoreCalculator ..> TastingNote : analyzes

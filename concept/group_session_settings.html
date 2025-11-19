@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Session Settings</title>
+    <script src='https://cdn.tailwindcss.com'></script>
+            <script>
+            tailwind.config = {
+                        theme: {
+                            extend: {
+                                colors: {
+                                    border: "var(--border)",
+                                    input: "var(--input)",
+                                    ring: "var(--ring)",
+                                    background: "var(--background)",
+                                    foreground: "var(--foreground)",
+                                    primary: {
+                                        DEFAULT: "var(--primary)",
+                                        foreground: "var(--primary-foreground)",
+                                    },
+                                    secondary: {
+                                        DEFAULT: "var(--secondary)",
+                                        foreground: "var(--secondary-foreground)",
+                                    },
+                                    destructive: {
+                                        DEFAULT: "var(--destructive)",
+                                        foreground: "var(--destructive-foreground)",
+                                    },
+                                    muted: {
+                                        DEFAULT: "var(--muted)",
+                                        foreground: "var(--muted-foreground)",
+                                    },
+                                    accent: {
+                                        DEFAULT: "var(--accent)",
+                                        foreground: "var(--accent-foreground)",
+                                    },
+                                    popover: {
+                                        DEFAULT: "var(--popover)",
+                                        foreground: "var(--popover-foreground)",
+                                    },
+                                    card: {
+                                        DEFAULT: "var(--card)",
+                                        foreground: "var(--card-foreground)",
+                                    },
+                                    sidebar: {
+                                        DEFAULT: "var(--sidebar)",
+                                        foreground: "var(--sidebar-foreground)",
+                                        primary: "var(--sidebar-primary)",
+                                        "primary-foreground": "var(--sidebar-primary-foreground)",
+                                        accent: "var(--sidebar-accent)",
+                                        "accent-foreground": "var(--sidebar-accent-foreground)",
+                                        border: "var(--sidebar-border)",
+                                        ring: "var(--sidebar-ring)",
+                                    },
+                                    chart: {
+                                        1: "var(--chart-1)",
+                                        2: "var(--chart-2)",
+                                        3: "var(--chart-3)",
+                                        4: "var(--chart-4)",
+                                        5: "var(--chart-5)",
+                                    },
+                                },
+                                borderRadius: {
+                                    lg: "var(--radius)",
+                                    md: "calc(var(--radius) - 2px)",
+                                    sm: "calc(var(--radius) - 4px)",
+                                },
+                                fontFamily: {
+                                    sans: ["var(--font-sans)"],
+                                    serif: ["var(--font-serif)"],
+                                    mono: ["var(--font-mono)"],
+                                },
+                                boxShadow: {
+                                    '2xs': 'var(--shadow-2xs)',
+                                    'xs': 'var(--shadow-xs)',
+                                    'sm': 'var(--shadow-sm)',
+                                    'DEFAULT': 'var(--shadow)',
+                                    'md': 'var(--shadow-md)',
+                                    'lg': 'var(--shadow-lg)',
+                                    'xl': 'var(--shadow-xl)',
+                                    '2xl': 'var(--shadow-2xl)',
+                                },
+                            },
+                        }
+                    }
+            </script>
+            
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Cormorant+Garamond:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        :root {
+            --background: #F6F2EC;
+            --foreground: #0f172a;
+            --card: #ffffff;
+            --card-foreground: #0f172a;
+            --primary: #6B4F3A;
+            --primary-foreground: #ffffff;
+            --secondary: #C9A27A;
+            --secondary-foreground: #ffffff;
+            --muted: #F6F2EC;
+            --muted-foreground: #0f172a;
+            --accent: #C65D3E;
+            --accent-foreground: #ffffff;
+            --destructive: #ef4444;
+            --destructive-foreground: #ffffff;
+            --border: #EEE;
+            --input: #FFFFFF;
+            --ring: #94a3b8;
+            --font-sans: Nunito;
+            --font-serif: Cormorant Garamond;
+            --font-mono: JetBrains Mono, monospace;
+            --radius: 12px;
+            --shadow: -2px 4px 12px 4px rgba(51,51,51,0.05);
+        }
+        body {
+            font-family: var(--font-sans);
+        }
+        @keyframes pulse-subtle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .pulse-active {
+            animation: pulse-subtle 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-background">
+    
+    <div id="header" class="sticky top-0 z-50 bg-card px-4 py-4 border-b border-border">
+        <div class="flex items-center gap-3">
+            <button class="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-muted transition-colors">
+                <i class="fa-solid fa-arrow-left text-foreground text-lg"></i>
+            </button>
+            <div class="flex-1">
+                <h1 class="text-xl font-bold text-foreground">Group Session Settings</h1>
+                <p class="text-xs text-muted-foreground">Host & manage collaborative tastings</p>
+            </div>
+            <button class="w-9 h-9 flex items-center justify-center rounded-lg bg-accent text-accent-foreground">
+                <i class="fa-solid fa-users text-sm"></i>
+            </button>
+        </div>
+    </div>
+
+    <main id="main-content" class="pb-6">
+        
+    <section id="group-management" class="px-4 py-5">
+        <div class="bg-card rounded-xl p-5 border border-border shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-accent rounded-lg flex items-center justify-center">
+                    <i class="fa-solid fa-user-group text-accent-foreground text-sm"></i>
+                </div>
+                <h2 class="text-lg font-semibold text-foreground">Group Management</h2>
+            </div>
+
+            <div id="late-join-setting" class="bg-muted rounded-lg p-4 border border-border">
+                <div class="flex items-center justify-between mb-2">
+                    <label class="text-sm font-medium text-foreground">Allow Late Join</label>
+                    <div class="relative">
+                        <input type="checkbox" id="late-join-toggle" class="sr-only" checked>
+                        <label for="late-join-toggle" class="ripple-effect flex items-center cursor-pointer">
+                            <div class="w-11 h-6 bg-primary rounded-full relative transition-colors duration-200">
+                                <div class="w-4 h-4 bg-white rounded-full absolute top-1 left-1 transition-transform duration-200 transform translate-x-5"></div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <p class="text-xs text-muted-foreground">Participants can join after the session starts</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="session-flow" class="px-4 py-5">
+        <div class="bg-card rounded-xl p-5 border border-border shadow-sm">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-accent rounded-lg flex items-center justify-center">
+                    <i class="fa-solid fa-layer-group text-accent-foreground text-sm"></i>
+                </div>
+                <h2 class="text-lg font-semibold text-foreground">Session Flow & Tools</h2>
+            </div>
+            <p class="text-sm text-muted-foreground mb-6">Configure how participants experience multiple coffees</p>
+            
+            <div class="space-y-3">
+                <label class="flex items-center gap-3 p-4 bg-muted rounded-lg cursor-pointer border border-border ripple-effect">
+                    <input type="radio" name="flight-mode" class="w-4 h-4 text-accent" checked>
+                    <div class="flex-1">
+                        <div class="text-sm font-medium text-foreground mb-0.5">Lock Order</div>
+                        <div class="text-xs text-muted-foreground">Everyone tastes in the same sequence</div>
+                    </div>
+                    <i class="fa-solid fa-lock text-primary"></i>
+                </label>
+
+                <label class="flex items-center gap-3 p-4 bg-muted rounded-lg cursor-pointer border border-border ripple-effect">
+                    <input type="radio" name="flight-mode" class="w-4 h-4 text-accent">
+                    <div class="flex-1">
+                        <div class="text-sm font-medium text-foreground mb-0.5">Free Exploration</div>
+                        <div class="text-xs text-muted-foreground">Participants choose their own order</div>
+                    </div>
+                    <i class="fa-solid fa-unlock text-primary"></i>
+                </label>
+
+                <label class="flex items-center gap-3 p-4 bg-muted rounded-lg cursor-pointer border border-border ripple-effect">
+                    <input type="radio" name="flight-mode" class="w-4 h-4 text-accent">
+                    <div class="flex-1">
+                        <div class="text-sm font-medium text-foreground mb-0.5">Randomize (Blind)</div>
+                        <div class="text-xs text-muted-foreground">Random order for unbiased tasting</div>
+                    </div>
+                    <i class="fa-solid fa-shuffle text-primary"></i>
+                </label>
+            </div>
+        </div>
+    </section>
+
+    <div id="action-buttons" class="px-4 py-4">
+        <button class="ripple-effect w-full bg-primary text-primary-foreground py-4 rounded-xl font-semibold text-base">
+            Start Group Session
+        </button>
+    </div>
+
+</main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const toggles = document.querySelectorAll('input[type="checkbox"]');
+        
+        toggles.forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                const label = this.nextElementSibling;
+                const slider = label.querySelector('div');
+                const knob = slider.querySelector('div');
+                
+                if (this.checked) {
+                    slider.classList.add('bg-primary');
+                    slider.classList.remove('bg-muted', 'bg-border');
+                    knob.classList.add('transform', 'translate-x-5');
+                } else {
+                    slider.classList.remove('bg-primary');
+                    slider.classList.add('bg-muted');
+                    knob.classList.remove('transform', 'translate-x-5');
+                }
+            });
+            
+            if (toggle.checked) {
+                toggle.dispatchEvent(new Event('change'));
+            }
+        });
+        
+        const rippleElements = document.querySelectorAll('.ripple-effect');
+        rippleElements.forEach(element => {
+            element.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(0.98)';
+            });
+            
+            element.addEventListener('touchend', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

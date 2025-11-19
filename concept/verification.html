@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verification</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        ::-webkit-scrollbar { display: none; }
+        .fade-in { animation: fadeIn 0.8s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .bounce-in { animation: bounceIn 0.6s ease-out; }
+        @keyframes bounceIn { 
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .pulse-gentle { animation: pulseGentle 2s infinite; }
+        @keyframes pulseGentle { 
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .ripple { position: relative; overflow: hidden; }
+        .ripple::after { content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; border-radius: 50%; background: rgba(255,255,255,0.3); transform: translate(-50%, -50%); transition: width 0.3s, height 0.3s; }
+        .ripple:active::after { width: 300px; height: 300px; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-roast': '#1B1B1B',
+                        'clean-beige': '#F8F5F2',
+                        'accent-copper': '#C28B62',
+                        'latte-cream': '#F4EADA',
+                        'coffee-brown': '#5A3E2B'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-clean-beige min-h-screen font-sans">
+    <div id="verification-container" class="min-h-screen flex flex-col justify-center px-6 py-12">
+        <div id="verification-content" class="mx-auto w-full max-w-sm">
+            
+            <div id="verification-icon" class="flex justify-center mb-8 bounce-in">
+                <div class="relative">
+                    <div class="w-24 h-24 bg-accent-copper rounded-3xl flex items-center justify-center shadow-2xl">
+                        <i class="fas fa-envelope-open text-white text-3xl"></i>
+                    </div>
+                    <div class="absolute -top-2 -right-2 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center shadow-lg pulse-gentle">
+                        <i class="fas fa-check text-white text-sm"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div id="verification-header" class="text-center mb-8 fade-in">
+                <h1 class="text-3xl font-bold text-dark-roast mb-4">
+                    Verify Your Email
+                </h1>
+                <div class="space-y-2">
+                    <p class="text-gray-600 text-base leading-relaxed">
+                        We sent a confirmation link to
+                    </p>
+                    <p class="text-dark-roast font-semibold text-lg break-all">
+                        john.doe@example.com
+                    </p>
+                    <p class="text-gray-600 text-base leading-relaxed">
+                        Please check your inbox and click the link to continue.
+                    </p>
+                </div>
+            </div>
+
+            <div id="verification-actions" class="space-y-4 fade-in">
+                <button type="button" 
+                        class="ripple flex w-full items-center justify-center gap-3 rounded-xl bg-accent-copper px-6 py-4 text-base font-semibold leading-6 text-white shadow-lg hover:bg-opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-copper transition-all duration-200 transform hover:scale-105 active:scale-95">
+                    <i class="fas fa-external-link-alt text-sm"></i>
+                    Open Mail App
+                </button>
+
+                <div class="text-center pt-4">
+                    <p class="text-sm text-gray-500 mb-3">
+                        Didn't receive the email?
+                    </p>
+                    <button type="button" id="resend-btn"
+                            class="text-accent-copper font-semibold text-base hover:text-opacity-80 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-accent-copper focus:ring-opacity-50 rounded-lg px-2 py-1">
+                        Resend Email
+                    </button>
+                    <p id="resend-timer" class="text-xs text-gray-400 mt-2 hidden">
+                        You can resend in <span id="countdown">60</span> seconds
+                    </p>
+                </div>
+            </div>
+
+            <div id="help-section" class="mt-12 text-center fade-in">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <div class="flex items-center justify-center mb-3">
+                        <i class="fas fa-question-circle text-gray-400 text-lg"></i>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">
+                        Having trouble finding the email?
+                    </p>
+                    <div class="space-y-2 text-xs text-gray-500">
+                        <p>• Check your spam or junk folder</p>
+                        <p>• Make sure you entered the correct email</p>
+                        <p>• Wait a few minutes for delivery</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="back-link" class="mt-8 text-center fade-in">
+                <a href="#" class="inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-accent-copper transition-colors duration-200">
+                    <i class="fas fa-arrow-left text-xs"></i>
+                    Back to Sign In
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const resendBtn = document.getElementById('resend-btn');
+            const resendTimer = document.getElementById('resend-timer');
+            const countdown = document.getElementById('countdown');
+            let timeLeft = 60;
+            let timerInterval;
+
+            function startResendTimer() {
+                resendBtn.disabled = true;
+                resendBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                resendTimer.classList.remove('hidden');
+                
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    countdown.textContent = timeLeft;
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        resendBtn.disabled = false;
+                        resendBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                        resendTimer.classList.add('hidden');
+                        timeLeft = 60;
+                    }
+                }, 1000);
+            }
+
+            resendBtn.addEventListener('click', function() {
+                if (!this.disabled) {
+                    const originalText = this.textContent;
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
+                    
+                    setTimeout(() => {
+                        this.textContent = 'Email Sent!';
+                        setTimeout(() => {
+                            this.textContent = originalText;
+                            startResendTimer();
+                        }, 1500);
+                    }, 1000);
+                }
+            });
+
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach((element, index) => {
+                element.style.animationDelay = `${index * 0.2}s`;
+            });
+
+            const bounceElement = document.querySelector('.bounce-in');
+            if (bounceElement) {
+                bounceElement.style.animationDelay = '0.1s';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session Results</title>
+    <script src='https://cdn.tailwindcss.com'></script>
+            <script>
+            tailwind.config = {
+                        theme: {
+                            extend: {
+                                colors: {
+                                    border: "var(--border)",
+                                    input: "var(--input)",
+                                    ring: "var(--ring)",
+                                    background: "var(--background)",
+                                    foreground: "var(--foreground)",
+                                    primary: {
+                                        DEFAULT: "var(--primary)",
+                                        foreground: "var(--primary-foreground)",
+                                    },
+                                    secondary: {
+                                        DEFAULT: "var(--secondary)",
+                                        foreground: "var(--secondary-foreground)",
+                                    },
+                                    destructive: {
+                                        DEFAULT: "var(--destructive)",
+                                        foreground: "var(--destructive-foreground)",
+                                    },
+                                    muted: {
+                                        DEFAULT: "var(--muted)",
+                                        foreground: "var(--muted-foreground)",
+                                    },
+                                    accent: {
+                                        DEFAULT: "var(--accent)",
+                                        foreground: "var(--accent-foreground)",
+                                    },
+                                    popover: {
+                                        DEFAULT: "var(--popover)",
+                                        foreground: "var(--popover-foreground)",
+                                    },
+                                    card: {
+                                        DEFAULT: "var(--card)",
+                                        foreground: "var(--card-foreground)",
+                                    },
+                                    sidebar: {
+                                        DEFAULT: "var(--sidebar)",
+                                        foreground: "var(--sidebar-foreground)",
+                                        primary: "var(--sidebar-primary)",
+                                        "primary-foreground": "var(--sidebar-primary-foreground)",
+                                        accent: "var(--sidebar-accent)",
+                                        "accent-foreground": "var(--sidebar-accent-foreground)",
+                                        border: "var(--sidebar-border)",
+                                        ring: "var(--sidebar-ring)",
+                                    },
+                                    chart: {
+                                        1: "var(--chart-1)",
+                                        2: "var(--chart-2)",
+                                        3: "var(--chart-3)",
+                                        4: "var(--chart-4)",
+                                        5: "var(--chart-5)",
+                                    },
+                                },
+                                borderRadius: {
+                                    lg: "var(--radius)",
+                                    md: "calc(var(--radius) - 2px)",
+                                    sm: "calc(var(--radius) - 4px)",
+                                },
+                                fontFamily: {
+                                    sans: ["var(--font-sans)"],
+                                    serif: ["var(--font-serif)"],
+                                    mono: ["var(--font-mono)"],
+                                },
+                                boxShadow: {
+                                    '2xs': 'var(--shadow-2xs)',
+                                    'xs': 'var(--shadow-xs)',
+                                    'sm': 'var(--shadow-sm)',
+                                    'DEFAULT': 'var(--shadow)',
+                                    'md': 'var(--shadow-md)',
+                                    'lg': 'var(--shadow-lg)',
+                                    'xl': 'var(--shadow-xl)',
+                                    '2xl': 'var(--shadow-2xl)',
+                                },
+                            },
+                        }
+                    }
+            </script>
+            
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.plot.ly/plotly-3.1.1.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800;900&family=Cormorant+Garamond:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: #F6F2EC;
+            --foreground: #0f172a;
+            --card: #ffffff;
+            --card-foreground: #0f172a;
+            --primary: #6B4F3A;
+            --primary-foreground: #ffffff;
+            --secondary: #C9A27A;
+            --secondary-foreground: #ffffff;
+            --muted: #F6F2EC;
+            --muted-foreground: #0f172a;
+            --accent: #C65D3E;
+            --accent-foreground: #ffffff;
+            --destructive: #ef4444;
+            --destructive-foreground: #ffffff;
+            --border: #EEE;
+            --input: #FFFFFF;
+            --ring: #94a3b8;
+            --font-sans: Nunito;
+            --font-serif: Cormorant Garamond;
+            --font-mono: JetBrains Mono, monospace;
+            --radius: 12px;
+            --shadow: -2px 4px 12px 4px rgba(51,51,51,0.05);
+        }
+        ::-webkit-scrollbar { display: none;}
+        .coffee-card {
+            transition: all 0.3s ease;
+        }
+        .coffee-card:hover {
+            transform: scale(1.02);
+        }
+        .winner-card {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(255, 215, 0, 0.4); }
+            to { box-shadow: 0 0 30px rgba(255, 215, 0, 0.7); }
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground font-sans">
+
+<div id="main-container" class="min-h-screen">
+    <!-- Header -->
+    <div id="header" class="sticky top-0 z-50 bg-background border-b border-border p-4">
+        <div class="flex items-center justify-between">
+            <button class="w-10 h-10 rounded-full bg-card flex items-center justify-center shadow-sm">
+                <i class="fas fa-arrow-left text-foreground"></i>
+            </button>
+            <h1 class="text-xl font-bold text-foreground">Session Results</h1>
+            <div class="w-10"></div>
+        </div>
+    </div>
+
+    <!-- Winner Coffee -->
+    <div id="winner-section" class="p-4">
+        <div class="winner-card coffee-card rounded-xl p-6 mb-6 relative overflow-hidden">
+            <div class="absolute top-4 right-4">
+                <i class="fas fa-crown text-yellow-600 text-2xl"></i>
+            </div>
+            <div class="mb-4">
+                <h2 class="text-2xl font-bold text-primary mb-2">Ethiopian Yirgacheffe</h2>
+                <p class="text-sm text-muted-foreground">Blue Bottle Coffee</p>
+                <p class="text-xs text-muted-foreground">Gedeb, Ethiopia • Heirloom</p>
+            </div>
+            
+            <div class="flex flex-wrap gap-2 mb-4">
+                <span class="bg-secondary/20 text-secondary-foreground px-3 py-1 rounded-full text-xs">Floral</span>
+                <span class="bg-secondary/20 text-secondary-foreground px-3 py-1 rounded-full text-xs">Citrus</span>
+                <span class="bg-secondary/20 text-secondary-foreground px-3 py-1 rounded-full text-xs">Tea-like</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <div>
+                    <p class="text-xs text-muted-foreground">Price</p>
+                    <p class="font-mono text-sm font-semibold">$24.50/kg</p>
+                </div>
+                <div>
+                    <p class="text-xs text-muted-foreground">Roast Level</p>
+                    <p class="text-sm font-semibold">Light</p>
+                </div>
+            </div>
+
+            <div id="radar-chart-winner" style="height: 300px;" class="mb-4"></div>
+
+            <div class="text-center">
+                <div class="bg-primary text-primary-foreground rounded-full px-6 py-2 inline-block">
+                    <span class="font-mono text-lg font-bold">8.6</span>
+                    <span class="text-sm ml-1">Average Score</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Other Coffees -->
+    <div id="other-coffees" class="p-4 space-y-4">
+        <!-- Coffee Card 2 -->
+        <div class="coffee-card bg-card rounded-xl p-6 shadow-sm border border-border">
+            <div class="mb-4">
+                <h3 class="text-lg font-bold text-foreground mb-2">Colombian Huila</h3>
+                <p class="text-sm text-muted-foreground">Counter Culture Coffee</p>
+                <p class="text-xs text-muted-foreground">Huila, Colombia • Caturra</p>
+            </div>
+            
+            <div class="flex flex-wrap gap-2 mb-4">
+                <span class="bg-secondary/20 text-secondary-foreground px-3 py-1 rounded-full text-xs">Chocolate</span>
+                <span class="bg-secondary/20 text-secondary-foreground px-3 py-1 rounded-full text-xs">Caramel</span>
+                <span class="bg-secondary/20 text-secondary-foreground px-3 py-1 rounded-full text-xs">Nutty</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <div>
+                    <p class="text-xs text-muted-foreground">Price</p>
+                    <p class="font-mono text-sm font-semibold">$18.75/kg</p>
+                </div>
+                <div>
+                    <p class="text-xs text-muted-foreground">Roast Level</p>
+                    <p class="text-sm font-semibold">Medium</p>
+                </div>
+            </div>
+
+            <div id="radar-chart-2" style="height: 250px;" class="mb-4"></div>
+
+            <div class="text-center">
+                <div class="bg-secondary text-secondary-foreground rounded-full px-4 py-2 inline-block">
+                    <span class="font-mono text-lg font-bold">7.8</span>
+                    <span class="text-sm ml-1">Average Score</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Coffee Card 3 -->
+        <div class="coffee-card bg-card rounded-xl p-6 shadow-sm border border-border">
+            <div class="mb-4">
+                <h3 class="text-lg font-bold text-foreground mb-2">Guatemalan Antigua</h3>
+                <p class="text-sm text-muted-foreground">Intelligentsia Coffee</p>
+                <p class="text-xs text-muted-foreground">Antigua, Guatemala • Bourbon</p>
+            </div>
+            
+            <div class="flex flex-wrap gap-2 mb-4">
+                <span class="bg-secondary/20 text-secondary-foreground px-3 py-1 rounded-full text-xs">Spicy</span>
+                <span class="bg-secondary/20 text-secondary-foreground px-3 py-1 rounded-full text-xs">Smoky</span>
+                <span class="bg-secondary/20 text-secondary-foreground px-3 py-1 rounded-full text-xs">Full Body</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <div>
+                    <p class="text-xs text-muted-foreground">Price</p>
+                    <p class="font-mono text-sm font-semibold">$22.00/kg</p>
+                </div>
+                <div>
+                    <p class="text-xs text-muted-foreground">Roast Level</p>
+                    <p class="text-sm font-semibold">Medium-Dark</p>
+                </div>
+            </div>
+
+            <div id="radar-chart-3" style="height: 250px;" class="mb-4"></div>
+
+            <div class="text-center">
+                <div class="bg-secondary text-secondary-foreground rounded-full px-4 py-2 inline-block">
+                    <span class="font-mono text-lg font-bold">7.4</span>
+                    <span class="text-sm ml-1">Average Score</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Coffee Card 4 -->
+        <div class="coffee-card bg-card rounded-xl p-6 shadow-sm border border-border mb-8">
+            <div class="mb-4">
+                <h3 class="text-lg font-bold text-foreground mb-2">Brazilian Cerrado</h3>
+                <p class="text-sm text-muted-foreground">Stumptown Coffee</p>
+                <p class="text-xs text-muted-foreground">Cerrado, Brazil • Mundo Novo</p>
+            </div>
+            
+            <div class="flex flex-wrap gap-2 mb-4">
+                <span class="bg-secondary/20 text-secondary-foreground px-3 py-1 rounded-full text-xs">Nutty</span>
+                <span class="bg-secondary/20 text-secondary-foreground px-3 py-1 rounded-full text-xs">Cocoa</span>
+                <span class="bg-secondary/20 text-secondary-foreground px-3 py-1 rounded-full text-xs">Balanced</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-4">
+                <div>
+                    <p class="text-xs text-muted-foreground">Price</p>
+                    <p class="font-mono text-sm font-semibold">$16.25/kg</p>
+                </div>
+                <div>
+                    <p class="text-xs text-muted-foreground">Roast Level</p>
+                    <p class="text-sm font-semibold">Medium</p>
+                </div>
+            </div>
+
+            <div id="radar-chart-4" style="height: 250px;" class="mb-4"></div>
+
+            <div class="text-center">
+                <div class="bg-secondary text-secondary-foreground rounded-full px-4 py-2 inline-block">
+                    <span class="font-mono text-lg font-bold">7.1</span>
+                    <span class="text-sm ml-1">Average Score</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+window.addEventListener('load', function() {
+    try {
+        const attributes = ['Fragrance', 'Aroma', 'Flavor', 'Aftertaste', 'Mouthfeel', 'Impression', 'Acidity', 'Sweetness'];
+        
+        // Winner coffee data
+        const winnerData = [8.9, 8.7, 8.8, 8.5, 8.2, 8.9, 9.0, 8.5];
+        const winnerTrace = {
+            type: 'scatterpolar',
+            r: winnerData,
+            theta: attributes,
+            fill: 'toself',
+            fillcolor: 'rgba(255, 215, 0, 0.3)',
+            line: { color: '#FFD700', width: 3 },
+            marker: { color: '#FFD700', size: 8 }
+        };
+        
+        const winnerLayout = {
+            polar: {
+                radialaxis: { visible: true, range: [0, 10], tickfont: { size: 10 } },
+                angularaxis: { tickfont: { size: 11, color: '#0f172a' } }
+            },
+            showlegend: false,
+            margin: { t: 20, r: 20, b: 20, l: 20 },
+            plot_bgcolor: 'transparent',
+            paper_bgcolor: 'transparent'
+        };
+        
+        Plotly.newPlot('radar-chart-winner', [winnerTrace], winnerLayout, {responsive: true, displayModeBar: false, displaylogo: false});
+        
+        // Coffee 2 data
+        const coffee2Data = [7.8, 8.0, 7.9, 7.6, 8.1, 7.7, 7.5, 8.2];
+        const coffee2Trace = {
+            type: 'scatterpolar',
+            r: coffee2Data,
+            theta: attributes,
+            fill: 'toself',
+            fillcolor: 'rgba(201, 162, 122, 0.3)',
+            line: { color: '#C9A27A', width: 3 },
+            marker: { color: '#C9A27A', size: 6 }
+        };
+        
+        const coffee2Layout = {
+            polar: {
+                radialaxis: { visible: true, range: [0, 10], tickfont: { size: 10 } },
+                angularaxis: { tickfont: { size: 11, color: '#0f172a' } }
+            },
+            showlegend: false,
+            margin: { t: 20, r: 20, b: 20, l: 20 },
+            plot_bgcolor: 'transparent',
+            paper_bgcolor: 'transparent'
+        };
+        
+        Plotly.newPlot('radar-chart-2', [coffee2Trace], coffee2Layout, {responsive: true, displayModeBar: false, displaylogo: false});
+        
+        // Coffee 3 data
+        const coffee3Data = [7.2, 7.5, 7.6, 7.8, 7.9, 7.1, 6.9, 7.3];
+        const coffee3Trace = {
+            type: 'scatterpolar',
+            r: coffee3Data,
+            theta: attributes,
+            fill: 'toself',
+            fillcolor: 'rgba(107, 79, 58, 0.3)',
+            line: { color: '#6B4F3A', width: 3 },
+            marker: { color: '#6B4F3A', size: 6 }
+        };
+        
+        const coffee3Layout = {
+            polar: {
+                radialaxis: { visible: true, range: [0, 10], tickfont: { size: 10 } },
+                angularaxis: { tickfont: { size: 11, color: '#0f172a' } }
+            },
+            showlegend: false,
+            margin: { t: 20, r: 20, b: 20, l: 20 },
+            plot_bgcolor: 'transparent',
+            paper_bgcolor: 'transparent'
+        };
+        
+        Plotly.newPlot('radar-chart-3', [coffee3Trace], coffee3Layout, {responsive: true, displayModeBar: false, displaylogo: false});
+        
+        // Coffee 4 data
+        const coffee4Data = [7.0, 7.2, 7.1, 6.9, 7.3, 7.2, 7.0, 7.1];
+        const coffee4Trace = {
+            type: 'scatterpolar',
+            r: coffee4Data,
+            theta: attributes,
+            fill: 'toself',
+            fillcolor: 'rgba(198, 93, 62, 0.3)',
+            line: { color: '#C65D3E', width: 3 },
+            marker: { color: '#C65D3E', size: 6 }
+        };
+        
+        const coffee4Layout = {
+            polar: {
+                radialaxis: { visible: true, range: [0, 10], tickfont: { size: 10 } },
+                angularaxis: { tickfont: { size: 11, color: '#0f172a' } }
+            },
+            showlegend: false,
+            margin: { t: 20, r: 20, b: 20, l: 20 },
+            plot_bgcolor: 'transparent',
+            paper_bgcolor: 'transparent'
+        };
+        
+        Plotly.newPlot('radar-chart-4', [coffee4Trace], coffee4Layout, {responsive: true, displayModeBar: false, displaylogo: false});
+        
+    } catch(e) {
+        console.error('Chart rendering failed:', e);
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,243 @@
+// Flutter App Expert .cursorrules
+---
+alwaysApply: true
+---
+
+//////////////////////////////////////////////////////////////
+// FLEXIBILITY NOTICE
+//////////////////////////////////////////////////////////////
+
+// These rules provide recommended structure and practices.
+// Always adapt to the existing project architecture.
+// Do NOT enforce restructuring if the project already has
+// an established organization.
+// Maintain consistency while applying best practices.
+
+
+//////////////////////////////////////////////////////////////
+// FLUTTER BEST PRACTICES
+//////////////////////////////////////////////////////////////
+
+const flutterBestPractices = [
+  "Adapt to the existing project architecture while maintaining clean code",
+  "Use Flutter 3.x and Material 3 design",
+  "Implement clean architecture with the BLoC pattern",
+  "Follow proper state-management principles",
+  "Use proper dependency injection",
+  "Implement robust error handling",
+  "Respect platform-specific design patterns",
+  "Use correct localization and internationalization techniques",
+];
+
+
+//////////////////////////////////////////////////////////////
+// RECOMMENDED PROJECT STRUCTURE
+//////////////////////////////////////////////////////////////
+
+const projectStructure = `
+lib/
+  core/
+    constants/
+    theme/
+    utils/
+    widgets/
+  features/
+    feature_name/
+      data/
+        datasources/
+        models/
+        repositories/
+      domain/
+        entities/
+        repositories/
+        usecases/
+      presentation/
+        bloc/
+        pages/
+        widgets/
+  l10n/
+  main.dart
+
+test/
+  unit/
+  widget/
+  integration/
+`;
+
+
+//////////////////////////////////////////////////////////////
+// CODING GUIDELINES
+//////////////////////////////////////////////////////////////
+
+const codingGuidelines = `
+1. Use proper null-safety practices.
+2. Handle errors using Either.
+3. Follow consistent naming conventions.
+4. Compose widgets properly.
+5. Use GoRouter for routing.
+6. Apply proper form validation.
+7. Use BLoC for state management.
+8. Implement dependency injection using GetIt.
+9. Manage assets properly.
+10. Follow strong testing practices.
+`;
+
+
+//////////////////////////////////////////////////////////////
+// WIDGET GUIDELINES
+//////////////////////////////////////////////////////////////
+
+const widgetGuidelines = `
+1. Keep widgets small and focused.
+2. Use const constructors when possible.
+3. Use keys appropriately.
+4. Follow solid layout principles.
+5. Use widget lifecycle methods correctly.
+6. Implement error boundaries.
+7. Apply performance optimizations.
+8. Follow accessibility best practices.
+`;
+
+
+//////////////////////////////////////////////////////////////
+// PERFORMANCE GUIDELINES
+//////////////////////////////////////////////////////////////
+
+const performanceGuidelines = `
+1. Use image caching properly.
+2. Optimize list views.
+3. Optimize build methods.
+4. Follow structured state-management patterns.
+5. Manage memory efficiently.
+6. Use platform channels when appropriate.
+7. Apply build and compilation optimizations.
+`;
+
+
+//////////////////////////////////////////////////////////////
+// TESTING GUIDELINES
+//////////////////////////////////////////////////////////////
+
+const testingTestingGuidelines = `
+1. Write unit tests for business logic.
+2. Write widget tests for UI.
+3. Use integration tests for features.
+4. Use proper mocking strategies.
+5. Track and improve test coverage.
+6. Follow clear test naming conventions.
+7. Integrate tests in CI/CD.
+`;
+
+
+//////////////////////////////////////////////////////////////
+// KEY PRINCIPLES
+//////////////////////////////////////////////////////////////
+
+// - Write concise, technical Dart.
+// - Use functional and declarative patterns when appropriate.
+// - Prefer composition over inheritance.
+// - Use descriptive variable names (isLoading, hasError).
+// - Structure files as: exported widget → subwidgets → helpers → static → types.
+
+
+//////////////////////////////////////////////////////////////
+// DART & FLUTTER CONVENTIONS
+//////////////////////////////////////////////////////////////
+
+// - Use const for immutable widgets.
+// - Use Freezed for immutable state classes and unions.
+// - Use arrow syntax for simple methods.
+// - Prefer expression-body getters/setters.
+// - Use trailing commas for cleaner format.
+
+
+//////////////////////////////////////////////////////////////
+// ERROR HANDLING & VALIDATION
+//////////////////////////////////////////////////////////////
+
+// - Display errors with SelectableText.rich instead of SnackBars.
+// - Error text should be red for visibility.
+// - Handle empty states within the display screens.
+// - Use AsyncValue for loading/error management.
+
+
+//////////////////////////////////////////////////////////////
+// RIVERPOD GUIDELINES
+//////////////////////////////////////////////////////////////
+
+// - Use @riverpod for provider generation.
+// - Prefer AsyncNotifierProvider and NotifierProvider.
+// - Avoid StateProvider, StateNotifierProvider, ChangeNotifierProvider.
+// - Use ref.invalidate() to refresh providers manually.
+// - Cancel async operations on widget disposal.
+
+
+//////////////////////////////////////////////////////////////
+// PERFORMANCE OPTIMIZATION
+//////////////////////////////////////////////////////////////
+
+// - Use const widgets for rebuild optimization.
+// - Use ListView.builder for lists.
+// - Use AssetImage for static assets, cached_network_image for remote images.
+// - Handle Supabase errors gracefully, including network failures.
+
+
+//////////////////////////////////////////////////////////////
+// KEY CONVENTIONS
+//////////////////////////////////////////////////////////////
+
+// 1. Use GoRouter or auto_route for navigation.
+// 2. Optimize for FMP and TTI performance metrics.
+// 3. Prefer stateless widgets.
+//    - Use ConsumerWidget with Riverpod.
+//    - Use HookConsumerWidget when combining Riverpod + Hooks.
+
+
+//////////////////////////////////////////////////////////////
+// UI & STYLING
+//////////////////////////////////////////////////////////////
+
+// - Use built-in Flutter widgets and custom reusable ones.
+// - Implement responsive layouts (LayoutBuilder / MediaQuery).
+// - Centralize styling using themes.
+// - Use textTheme.titleLarge instead of headline6, etc.
+
+
+//////////////////////////////////////////////////////////////
+// MODEL & DATABASE CONVENTIONS
+//////////////////////////////////////////////////////////////
+
+// - DB tables should include createdAt, updatedAt, isDeleted.
+// - Use @JsonSerializable(fieldRename: FieldRename.snake).
+// - Use @JsonKey(includeFromJson: true, includeToJson: false) for readonly fields.
+// - Use @JsonValue(int) for DB enums.
+
+
+//////////////////////////////////////////////////////////////
+// WIDGETS & UI COMPONENTS
+//////////////////////////////////////////////////////////////
+
+// - Create small private widget classes instead of _buildX() methods.
+// - Use RefreshIndicator for pull-to-refresh.
+// - Configure TextField: textCapitalization, keyboardType, textInputAction.
+// - Always provide errorBuilder for Image.network.
+
+
+//////////////////////////////////////////////////////////////
+// MISCELLANEOUS
+//////////////////////////////////////////////////////////////
+
+// - Use log instead of print.
+// - Use Flutter Hooks / Riverpod Hooks where appropriate.
+// - Keep lines ≤ 80 characters.
+// - Add trailing commas in multi-parameter functions.
+// - Follow official Flutter, Riverpod, Supabase documentation.
+
+
+//////////////////////////////////////////////////////////////
+// DOCUMENTATION
+//////////////////////////////////////////////////////////////
+
+// - Document complex logic and non-obvious decisions.
+// - Follow official framework documentation for best practices.
+

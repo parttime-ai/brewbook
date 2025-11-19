@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Group Session</title>
+    <script src='https://cdn.tailwindcss.com'></script>
+            <script>
+            tailwind.config = {
+                        theme: {
+                            extend: {
+                                colors: {
+                                    border: "var(--border)",
+                                    input: "var(--input)",
+                                    ring: "var(--ring)",
+                                    background: "var(--background)",
+                                    foreground: "var(--foreground)",
+                                    primary: {
+                                        DEFAULT: "var(--primary)",
+                                        foreground: "var(--primary-foreground)",
+                                    },
+                                    secondary: {
+                                        DEFAULT: "var(--secondary)",
+                                        foreground: "var(--secondary-foreground)",
+                                    },
+                                    destructive: {
+                                        DEFAULT: "var(--destructive)",
+                                        foreground: "var(--destructive-foreground)",
+                                    },
+                                    muted: {
+                                        DEFAULT: "var(--muted)",
+                                        foreground: "var(--muted-foreground)",
+                                    },
+                                    accent: {
+                                        DEFAULT: "var(--accent)",
+                                        foreground: "var(--accent-foreground)",
+                                    },
+                                    popover: {
+                                        DEFAULT: "var(--popover)",
+                                        foreground: "var(--popover-foreground)",
+                                    },
+                                    card: {
+                                        DEFAULT: "var(--card)",
+                                        foreground: "var(--card-foreground)",
+                                    },
+                                    sidebar: {
+                                        DEFAULT: "var(--sidebar)",
+                                        foreground: "var(--sidebar-foreground)",
+                                        primary: "var(--sidebar-primary)",
+                                        "primary-foreground": "var(--sidebar-primary-foreground)",
+                                        accent: "var(--sidebar-accent)",
+                                        "accent-foreground": "var(--sidebar-accent-foreground)",
+                                        border: "var(--sidebar-border)",
+                                        ring: "var(--sidebar-ring)",
+                                    },
+                                    chart: {
+                                        1: "var(--chart-1)",
+                                        2: "var(--chart-2)",
+                                        3: "var(--chart-3)",
+                                        4: "var(--chart-4)",
+                                        5: "var(--chart-5)",
+                                    },
+                                },
+                                borderRadius: {
+                                    lg: "var(--radius)",
+                                    md: "calc(var(--radius) - 2px)",
+                                    sm: "calc(var(--radius) - 4px)",
+                                },
+                                fontFamily: {
+                                    sans: ["var(--font-sans)"],
+                                    serif: ["var(--font-serif)"],
+                                    mono: ["var(--font-mono)"],
+                                },
+                                boxShadow: {
+                                    '2xs': 'var(--shadow-2xs)',
+                                    'xs': 'var(--shadow-xs)',
+                                    'sm': 'var(--shadow-sm)',
+                                    'DEFAULT': 'var(--shadow)',
+                                    'md': 'var(--shadow-md)',
+                                    'lg': 'var(--shadow-lg)',
+                                    'xl': 'var(--shadow-xl)',
+                                    '2xl': 'var(--shadow-2xl)',
+                                },
+                            },
+                        }
+                    }
+            </script>
+            
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: #F6F2EC;
+            --foreground: #0f172a;
+            --card: #ffffff;
+            --card-foreground: #0f172a;
+            --primary: #6B4F3A;
+            --primary-foreground: #ffffff;
+            --secondary: #C9A27A;
+            --secondary-foreground: #ffffff;
+            --muted: #F6F2EC;
+            --muted-foreground: #0f172a;
+            --accent: #C65D3E;
+            --accent-foreground: #ffffff;
+            --destructive: #ef4444;
+            --destructive-foreground: #ffffff;
+            --border: #EEE;
+            --input: #FFFFFF;
+            --ring: #94a3b8;
+            --font-sans: Nunito;
+            --font-serif: Cormorant Garamond;
+            --font-mono: JetBrains Mono, monospace;
+            --radius: 12px;
+            --shadow: -2px 4px 12px 4px rgba(51,51,51,0.05);
+        }
+        ::-webkit-scrollbar { display: none;}
+        body {
+            font-family: var(--font-sans);
+        }
+        .btn-ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-ripple:active {
+            transform: scale(0.95);
+            transition: transform 0.1s ease;
+        }
+        .qr-glow {
+            box-shadow: 0 0 20px rgba(194, 139, 98, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-background">
+    <div id="mobile-container" class="max-w-md mx-auto min-h-screen bg-background relative">
+        <header id="header" class="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border px-5 py-4">
+            <div class="flex items-center justify-between">
+                <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-muted transition-colors" onclick="window.history.back()">
+                    <i class="fa-solid fa-arrow-left text-foreground text-lg"></i>
+                </button>
+                <h1 class="text-lg font-bold text-foreground">Join Group Session</h1>
+                <button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-muted transition-colors" onclick="showHelp()">
+                    <i class="fa-solid fa-circle-question text-foreground text-lg"></i>
+                </button>
+            </div>
+        </header>
+
+        <main id="main-content" class="px-5 py-6 pb-32">
+            <section id="qr-section" class="mb-6">
+                <div class="bg-card rounded-2xl p-6 shadow-lg qr-glow">
+                    <div class="flex justify-center mb-4">
+                        <div class="bg-white p-4 rounded-xl">
+                            <svg width="220" height="220" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="220" height="220" fill="white"/>
+                                <rect x="20" y="20" width="60" height="60" fill="#1B1B1B"/>
+                                <rect x="30" y="30" width="40" height="40" fill="white"/>
+                                <rect x="40" y="40" width="20" height="20" fill="#1B1B1B"/>
+                                <rect x="140" y="20" width="60" height="60" fill="#1B1B1B"/>
+                                <rect x="150" y="30" width="40" height="40" fill="white"/>
+                                <rect x="160" y="40" width="20" height="20" fill="#1B1B1B"/>
+                                <rect x="20" y="140" width="60" height="60" fill="#1B1B1B"/>
+                                <rect x="30" y="150" width="40" height="40" fill="white"/>
+                                <rect x="40" y="160" width="20" height="20" fill="#1B1B1B"/>
+                                <rect x="100" y="20" width="20" height="20" fill="#1B1B1B"/>
+                                <rect x="100" y="60" width="20" height="20" fill="#1B1B1B"/>
+                                <rect x="20" y="100" width="20" height="20" fill="#1B1B1B"/>
+                                <rect x="60" y="100" width="20" height="20" fill="#1B1B1B"/>
+                                <rect x="100" y="100" width="20" height="20" fill="#1B1B1B"/>
+                                <rect x="140" y="100" width="20" height="20" fill="#1B1B1B"/>
+                                <rect x="180" y="100" width="20" height="20" fill="#1B1B1B"/>
+                                <rect x="100" y="140" width="20" height="20" fill="#1B1B1B"/>
+                                <rect x="140" y="140" width="20" height="20" fill="#1B1B1B"/>
+                                <rect x="180" y="140" width="20" height="20" fill="#1B1B1B"/>
+                                <rect x="100" y="180" width="20" height="20" fill="#1B1B1B"/>
+                                <rect x="140" y="180" width="20" height="20" fill="#1B1B1B"/>
+                                <rect x="180" y="180" width="20" height="20" fill="#1B1B1B"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="text-center text-foreground/70 text-sm mb-4">Scan this QR code to join the session</p>
+                    <div class="bg-muted rounded-xl p-4 flex items-center justify-between">
+                        <div class="flex-1">
+                            <p class="text-xs text-foreground/50 mb-1">Join Code</p>
+                            <p class="text-xl font-bold text-foreground font-mono tracking-wider">TG-8X4K</p>
+                        </div>
+                        <button class="bg-primary text-primary-foreground px-4 py-2 rounded-lg font-semibold text-sm flex items-center gap-2 hover:bg-primary/90 transition-colors btn-ripple" onclick="copyCode()">
+                            <i class="fa-solid fa-copy"></i>
+                            Copy
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="instructions-section" class="mb-6">
+                <div class="bg-accent/10 rounded-xl p-4 border border-accent/20">
+                    <div class="flex gap-3">
+                        <i class="fa-solid fa-circle-info text-accent text-lg mt-0.5"></i>
+                        <div class="flex-1">
+                            <p class="text-sm text-foreground font-semibold mb-1">Session Tips</p>
+                            <p class="text-xs text-foreground/70 leading-relaxed">Participants must scan the code to join before you start. You can wait until all invited participants arrive.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer id="footer" class="fixed bottom-0 left-0 right-0 bg-background border-t border-border p-5 max-w-md mx-auto">
+            <button class="w-full bg-accent text-accent-foreground py-4 rounded-xl font-bold text-base shadow-lg hover:bg-accent/90 transition-all btn-ripple flex items-center justify-center gap-2" onclick="startSession()">
+                <i class="fa-solid fa-play"></i>
+                Start Session
+            </button>
+        </footer>
+    </div>
+
+    <div id="help-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-end justify-center max-w-md mx-auto">
+        <div class="bg-card rounded-t-3xl w-full p-6 animate-slide-up">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-foreground">How to Join</h3>
+                <button onclick="closeHelp()" class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-muted">
+                    <i class="fa-solid fa-xmark text-foreground"></i>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <div class="flex gap-3">
+                    <div class="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm flex-shrink-0">1</div>
+                    <div>
+                        <p class="text-sm font-semibold text-foreground mb-1">Scan QR Code</p>
+                        <p class="text-xs text-foreground/70">Use your camera app to scan the QR code displayed above</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <div class="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm flex-shrink-0">2</div>
+                    <div>
+                        <p class="text-sm font-semibold text-foreground mb-1">Or Enter Code</p>
+                        <p class="text-xs text-foreground/70">Copy and share the join code with participants manually</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <div class="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm flex-shrink-0">3</div>
+                    <div>
+                        <p class="text-sm font-semibold text-foreground mb-1">Start When Ready</p>
+                        <p class="text-xs text-foreground/70">Wait for all participants to join, then tap Start Session</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyCode() {
+            navigator.clipboard.writeText('TG-8X4K');
+            const btn = event.currentTarget;
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+            }, 2000);
+        }
+
+        function showHelp() {
+            document.getElementById('help-modal').classList.remove('hidden');
+        }
+
+        function closeHelp() {
+            document.getElementById('help-modal').classList.add('hidden');
+        }
+
+        function startSession() {
+            const btn = event.currentTarget;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Starting...';
+            setTimeout(() => {
+                window.location.href = '/tasting-session';
+            }, 1500);
+        }
+
+        document.getElementById('help-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeHelp();
+            }
+        });
+    </script>
+</body>
+</html>

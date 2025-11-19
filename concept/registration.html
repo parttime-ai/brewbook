@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        ::-webkit-scrollbar { display: none; }
+        .slide-in { animation: slideIn 0.8s ease-out; }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+        .ripple { position: relative; overflow: hidden; }
+        .ripple::after { content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; border-radius: 50%; background: rgba(255,255,255,0.3); transform: translate(-50%, -50%); transition: width 0.3s, height 0.3s; }
+        .ripple:active::after { width: 300px; height: 300px; }
+        .field-error { border-color: #ef4444 !important; }
+        .strength-weak { background: #ef4444; }
+        .strength-medium { background: #f59e0b; }
+        .strength-strong { background: #10b981; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-roast': '#1B1B1B',
+                        'clean-beige': '#F8F5F2',
+                        'accent-copper': '#C28B62',
+                        'latte-cream': '#F4EADA',
+                        'coffee-brown': '#5A3E2B'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-clean-beige min-h-screen font-sans">
+    <div id="register-container" class="min-h-screen flex flex-col justify-center px-6 py-8 lg:px-8">
+        <div id="register-header" class="sm:mx-auto sm:w-full sm:max-w-sm slide-in">
+            <div class="flex justify-center mb-6">
+                <div class="w-16 h-16 bg-accent-copper rounded-2xl flex items-center justify-center shadow-lg">
+                    <i class="fas fa-coffee text-white text-2xl"></i>
+                </div>
+            </div>
+            <h2 class="text-center text-3xl font-bold tracking-tight text-dark-roast mb-2">
+                Create Your Account
+            </h2>
+            <p class="text-center text-gray-600 text-sm">
+                Join BrewBook and start your coffee journey
+            </p>
+        </div>
+
+        <div id="register-form" class="mt-6 sm:mx-auto sm:w-full sm:max-w-sm slide-in">
+            <form class="space-y-5" action="#" method="POST">
+                <div id="name-field">
+                    <label for="fullname" class="block text-sm font-medium leading-6 text-dark-roast mb-2">
+                        Full Name
+                    </label>
+                    <div class="relative">
+                        <input id="fullname" name="fullname" type="text" autocomplete="name" required 
+                               class="block w-full rounded-xl border-0 py-4 px-4 text-dark-roast shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-accent-copper focus:outline-none transition-all duration-200 text-base"
+                               placeholder="Enter your full name">
+                    </div>
+                    <div id="name-error" class="hidden mt-1 text-sm text-red-500"></div>
+                </div>
+
+                <div id="email-field">
+                    <label for="email" class="block text-sm font-medium leading-6 text-dark-roast mb-2">
+                        Email Address
+                    </label>
+                    <div class="relative">
+                        <input id="email" name="email" type="email" autocomplete="email" required 
+                               class="block w-full rounded-xl border-0 py-4 px-4 text-dark-roast shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-accent-copper focus:outline-none transition-all duration-200 text-base"
+                               placeholder="Enter your email">
+                    </div>
+                    <div id="email-error" class="hidden mt-1 text-sm text-red-500"></div>
+                </div>
+
+                <div id="password-field">
+                    <label for="password" class="block text-sm font-medium leading-6 text-dark-roast mb-2">
+                        Password
+                    </label>
+                    <div class="relative">
+                        <input id="password" name="password" type="password" autocomplete="new-password" required 
+                               class="block w-full rounded-xl border-0 py-4 px-4 pr-12 text-dark-roast shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-accent-copper focus:outline-none transition-all duration-200 text-base"
+                               placeholder="Minimum 8 characters">
+                        <button type="button" id="toggle-password" 
+                                class="absolute inset-y-0 right-0 flex items-center pr-4 text-gray-400 hover:text-gray-600 transition-colors duration-200">
+                            <i class="fas fa-eye text-lg" id="eye-icon"></i>
+                        </button>
+                    </div>
+                    <div id="password-error" class="hidden mt-1 text-sm text-red-500"></div>
+                    <div id="password-strength" class="mt-2 hidden">
+                        <div class="flex space-x-1">
+                            <div class="h-1 flex-1 bg-gray-200 rounded-full">
+                                <div id="strength-bar" class="h-full rounded-full transition-all duration-300"></div>
+                            </div>
+                        </div>
+                        <p id="strength-text" class="text-xs text-gray-500 mt-1"></p>
+                    </div>
+                </div>
+
+                <div id="register-buttons" class="pt-4">
+                    <button type="submit" id="signup-btn" disabled
+                            class="ripple flex w-full justify-center rounded-xl bg-gray-400 px-4 py-4 text-base font-semibold leading-6 text-white shadow-lg transition-all duration-200 transform disabled:cursor-not-allowed disabled:opacity-60">
+                        Sign Up
+                    </button>
+                </div>
+            </form>
+
+            <div id="divider" class="mt-6 mb-6">
+                <div class="relative">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-gray-300"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="bg-clean-beige px-4 text-gray-500 font-medium">OR</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="google-signup" class="mb-6">
+                <button type="button" 
+                        class="ripple flex w-full items-center justify-center gap-3 rounded-xl bg-white px-4 py-4 text-base font-semibold text-gray-900 shadow-lg ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-600 transition-all duration-200 transform hover:scale-105 active:scale-95">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24">
+                        <path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    Sign up with Google
+                </button>
+            </div>
+
+            <div id="register-links" class="text-center space-y-4">
+                <div>
+                    <a href="#" class="text-sm font-medium text-accent-copper hover:text-opacity-80 transition-colors duration-200">
+                        Already have an account? Log In
+                    </a>
+                </div>
+                
+                <div class="text-xs text-gray-500 leading-relaxed">
+                    By signing up, you agree to our 
+                    <a href="#" class="text-accent-copper hover:text-opacity-80 transition-colors duration-200">Terms</a> & 
+                    <a href="#" class="text-accent-copper hover:text-opacity-80 transition-colors duration-200">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const togglePassword = document.getElementById('toggle-password');
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eye-icon');
+            const signupBtn = document.getElementById('signup-btn');
+            const fullnameInput = document.getElementById('fullname');
+            const emailInput = document.getElementById('email');
+            const strengthBar = document.getElementById('strength-bar');
+            const strengthText = document.getElementById('strength-text');
+            const strengthContainer = document.getElementById('password-strength');
+
+            let formValid = {
+                name: false,
+                email: false,
+                password: false
+            };
+
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                if (type === 'text') {
+                    eyeIcon.classList.remove('fa-eye');
+                    eyeIcon.classList.add('fa-eye-slash');
+                } else {
+                    eyeIcon.classList.remove('fa-eye-slash');
+                    eyeIcon.classList.add('fa-eye');
+                }
+            });
+
+            function validateField(field, value, type) {
+                const errorElement = document.getElementById(`${type}-error`);
+                let isValid = false;
+                let errorMessage = '';
+
+                switch(type) {
+                    case 'name':
+                        isValid = value.trim().length >= 2;
+                        errorMessage = 'Please enter your full name.';
+                        break;
+                    case 'email':
+                        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                        isValid = emailRegex.test(value);
+                        errorMessage = 'Please enter a valid email address.';
+                        break;
+                    case 'password':
+                        isValid = value.length >= 8;
+                        errorMessage = 'Password must be at least 8 characters.';
+                        break;
+                }
+
+                if (value.length > 0 && !isValid) {
+                    field.classList.add('field-error');
+                    errorElement.textContent = errorMessage;
+                    errorElement.classList.remove('hidden');
+                } else {
+                    field.classList.remove('field-error');
+                    errorElement.classList.add('hidden');
+                }
+
+                formValid[type] = isValid && value.length > 0;
+                updateSignupButton();
+                return isValid;
+            }
+
+            function checkPasswordStrength(password) {
+                let strength = 0;
+                let strengthClass = '';
+                let strengthLabel = '';
+
+                if (password.length >= 8) strength += 1;
+                if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength += 1;
+                if (/\d/.test(password)) strength += 1;
+                if (/[^a-zA-Z0-9]/.test(password)) strength += 1;
+
+                if (password.length > 0) {
+                    strengthContainer.classList.remove('hidden');
+                    
+                    if (strength <= 1) {
+                        strengthClass = 'strength-weak w-1/4';
+                        strengthLabel = 'Weak';
+                    } else if (strength <= 2) {
+                        strengthClass = 'strength-medium w-2/4';
+                        strengthLabel = 'Medium';
+                    } else {
+                        strengthClass = 'strength-strong w-full';
+                        strengthLabel = 'Strong';
+                    }
+                } else {
+                    strengthContainer.classList.add('hidden');
+                }
+
+                strengthBar.className = `h-full rounded-full transition-all duration-300 ${strengthClass}`;
+                strengthText.textContent = strengthLabel;
+            }
+
+            function updateSignupButton() {
+                const allValid = Object.values(formValid).every(valid => valid);
+                signupBtn.disabled = !allValid;
+                
+                if (allValid) {
+                    signupBtn.classList.remove('bg-gray-400', 'disabled:cursor-not-allowed', 'disabled:opacity-60');
+                    signupBtn.classList.add('bg-accent-copper', 'hover:bg-opacity-90', 'focus-visible:outline', 'focus-visible:outline-2', 'focus-visible:outline-offset-2', 'focus-visible:outline-accent-copper', 'hover:scale-105', 'active:scale-95');
+                } else {
+                    signupBtn.classList.add('bg-gray-400', 'disabled:cursor-not-allowed', 'disabled:opacity-60');
+                    signupBtn.classList.remove('bg-accent-copper', 'hover:bg-opacity-90', 'focus-visible:outline', 'focus-visible:outline-2', 'focus-visible:outline-offset-2', 'focus-visible:outline-accent-copper', 'hover:scale-105', 'active:scale-95');
+                }
+            }
+
+            fullnameInput.addEventListener('input', function() {
+                validateField(this, this.value, 'name');
+            });
+
+            emailInput.addEventListener('input', function() {
+                validateField(this, this.value, 'email');
+            });
+
+            passwordInput.addEventListener('input', function() {
+                validateField(this, this.value, 'password');
+                checkPasswordStrength(this.value);
+            });
+
+            const inputs = document.querySelectorAll('input[type="text"], input[type="email"], input[type="password"]');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.parentElement.classList.add('ring-2', 'ring-accent-copper');
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.parentElement.classList.remove('ring-2', 'ring-accent-copper');
+                });
+            });
+
+            const slideElements = document.querySelectorAll('.slide-in');
+            slideElements.forEach((element, index) => {
+                element.style.animationDelay = `${index * 0.2}s`;
+            });
+        });
+    </script>
+</body>
+</html>

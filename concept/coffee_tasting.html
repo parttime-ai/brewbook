@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasting Session</title>
+    <script src='https://cdn.tailwindcss.com'></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    sidebar: {
+                        DEFAULT: "var(--sidebar)",
+                        foreground: "var(--sidebar-foreground)",
+                        primary: "var(--sidebar-primary)",
+                        "primary-foreground": "var(--sidebar-primary-foreground)",
+                        accent: "var(--sidebar-accent)",
+                        "accent-foreground": "var(--sidebar-accent-foreground)",
+                        border: "var(--sidebar-border)",
+                        ring: "var(--sidebar-ring)",
+                    },
+                    chart: {
+                        1: "var(--chart-1)",
+                        2: "var(--chart-2)",
+                        3: "var(--chart-3)",
+                        4: "var(--chart-4)",
+                        5: "var(--chart-5)",
+                    },
+                },
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                fontFamily: {
+                    sans: ["var(--font-sans)"],
+                    serif: ["var(--font-serif)"],
+                    mono: ["var(--font-mono)"],
+                },
+                boxShadow: {
+                    '2xs': 'var(--shadow-2xs)',
+                    'xs': 'var(--shadow-xs)',
+                    'sm': 'var(--shadow-sm)',
+                    'DEFAULT': 'var(--shadow)',
+                    'md': 'var(--shadow-md)',
+                    'lg': 'var(--shadow-lg)',
+                    'xl': 'var(--shadow-xl)',
+                    '2xl': 'var(--shadow-2xl)',
+                },
+            },
+        }
+    }
+    </script>
+            
+    <script>window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        ::-webkit-scrollbar { display: none;}
+        :root {
+            --background: #F6F2EC;
+            --foreground: #0f172a;
+            --card: #ffffff;
+            --card-foreground: #0f172a;
+            --primary: #6B4F3A;
+            --primary-foreground: #ffffff;
+            --secondary: #C9A27A;
+            --secondary-foreground: #ffffff;
+            --muted: #F6F2EC;
+            --muted-foreground: #0f172a;
+            --accent: #C65D3E;
+            --accent-foreground: #ffffff;
+            --destructive: #ef4444;
+            --destructive-foreground: #ffffff;
+            --border: #EEE;
+            --input: #FFFFFF;
+            --ring: #94a3b8;
+            --font-sans: Nunito;
+            --font-serif: Cormorant Garamond;
+            --font-mono: JetBrains Mono, monospace;
+            --radius: 12px;
+            --shadow: -2px 4px 12px 4px rgba(51,51,51,0.05);
+        }
+        .rating-button {
+            transition: all 0.2s ease;
+        }
+        .rating-button:hover {
+            transform: scale(1.05);
+        }
+        .rating-button.active {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+            transform: scale(1.05);
+        }
+        .modal-overlay {
+            backdrop-filter: blur(4px);
+            animation: fadeIn 0.2s ease-out;
+        }
+        .modal-content {
+            animation: slideUp 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-muted text-foreground font-sans">
+    <div id="tasting-session" class="min-h-screen">
+        <header id="session-header" class="bg-card shadow-sm p-4 sticky top-0 z-10">
+            <div class="flex items-center justify-between mb-3">
+                <button class="p-2 hover:bg-muted rounded-lg transition-colors">
+                    <i class="fa-solid fa-arrow-left text-foreground"></i>
+                </button>
+                <h1 class="text-lg font-bold text-center flex-1">Ethiopian Specialty Flight</h1>
+                <div class="relative">
+                    <button id="menu-button" class="p-2 hover:bg-muted rounded-lg transition-colors">
+                        <i class="fa-solid fa-ellipsis-vertical text-foreground"></i>
+                    </button>
+                    <div id="menu-dropdown" class="absolute right-0 top-full mt-2 bg-card border border-border rounded-lg shadow-lg min-w-[180px] hidden z-20">
+                        <button id="share-session" class="w-full px-4 py-3 text-left hover:bg-muted transition-colors flex items-center gap-3">
+                            <i class="fa-solid fa-share text-primary"></i>
+                            <span>Share Session</span>
+                        </button>
+                        <button class="w-full px-4 py-3 text-left hover:bg-muted transition-colors flex items-center gap-3">
+                            <i class="fa-solid fa-download text-primary"></i>
+                            <span>Export Results</span>
+                        </button>
+                        <button class="w-full px-4 py-3 text-left hover:bg-muted transition-colors flex items-center gap-3 text-destructive">
+                            <i class="fa-solid fa-trash"></i>
+                            <span>End Session</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-sm font-medium text-primary">Coffee 2 of 5</span>
+            </div>
+            
+            <div class="w-full bg-muted rounded-full h-2">
+                <div class="bg-primary h-2 rounded-full transition-all duration-300" style="width: 40%"></div>
+            </div>
+        </header>
+
+        <main id="main-content" class="p-4 space-y-6">
+            <section id="coffee-info-card" class="bg-card rounded-xl p-6 shadow-sm">
+                <div class="mb-4">
+                    <div class="w-full h-48 bg-muted rounded-lg overflow-hidden flex items-center justify-center">
+                        <img class="w-full h-full object-cover" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/4b2b8cbec9-0bf2d55540d9a26eef16.png" alt="Ethiopian Yirgacheffe coffee package bag, minimalist design, warm natural lighting, product photography" />
+                    </div>
+                </div>
+                
+                <div class="text-center mb-4">
+                    <h2 class="text-2xl font-bold text-primary mb-1">Yirgacheffe Natural</h2>
+                    <p class="text-muted-foreground">Kochere Coffee</p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <span class="text-sm text-muted-foreground block">Origin</span>
+                        <span class="font-medium">Ethiopia, Yirgacheffe</span>
+                    </div>
+                    <div>
+                        <span class="text-sm text-muted-foreground block">Variety</span>
+                        <span class="font-medium">Heirloom</span>
+                    </div>
+                    <div>
+                        <span class="text-sm text-muted-foreground block">Roast Level</span>
+                        <span class="font-medium">Light</span>
+                    </div>
+                    <div>
+                        <span class="text-sm text-muted-foreground block">Price/kg</span>
+                        <span class="font-medium">$42.50</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <span class="text-sm text-muted-foreground block mb-2">Flavor Profile</span>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-accent/20 text-accent text-xs rounded-full">Fruity</span>
+                        <span class="px-3 py-1 bg-secondary/20 text-secondary-foreground text-xs rounded-full">Floral</span>
+                        <span class="px-3 py-1 bg-primary/20 text-primary text-xs rounded-full">Bright</span>
+                        <span class="px-3 py-1 bg-accent/20 text-accent text-xs rounded-full">Citrusy</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="rating-section" class="bg-card rounded-xl p-6 shadow-sm">
+                <div class="mb-4">
+                    <h3 class="text-lg font-semibold">Rate This Coffee</h3>
+                    <p class="text-sm text-muted-foreground mt-1">Impression of quality</p>
+                </div>
+                
+                <div class="bg-muted rounded-lg p-3 mb-6 text-xs">
+                    <div class="grid grid-cols-3 gap-2">
+                        <div><span class="font-medium">1-3:</span> Low</div>
+                        <div><span class="font-medium">4-6:</span> Medium</div>
+                        <div><span class="font-medium">7-9:</span> High</div>
+                    </div>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="rating-attribute">
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="font-medium">Fragrance</label>
+                            <span class="text-sm text-muted-foreground" id="fragrance-value">Not rated</span>
+                        </div>
+                        <div class="grid grid-cols-9 gap-1">
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="fragrance" data-value="1">1</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="fragrance" data-value="2">2</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="fragrance" data-value="3">3</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="fragrance" data-value="4">4</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="fragrance" data-value="5">5</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="fragrance" data-value="6">6</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="fragrance" data-value="7">7</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="fragrance" data-value="8">8</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="fragrance" data-value="9">9</button>
+                        </div>
+                    </div>
+
+                    <div class="rating-attribute">
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="font-medium">Aroma</label>
+                            <span class="text-sm text-muted-foreground" id="aroma-value">Not rated</span>
+                        </div>
+                        <div class="grid grid-cols-9 gap-1">
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="aroma" data-value="1">1</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="aroma" data-value="2">2</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="aroma" data-value="3">3</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="aroma" data-value="4">4</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="aroma" data-value="5">5</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="aroma" data-value="6">6</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="aroma" data-value="7">7</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="aroma" data-value="8">8</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="aroma" data-value="9">9</button>
+                        </div>
+                    </div>
+
+                    <div class="rating-attribute">
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="font-medium">Flavor</label>
+                            <span class="text-sm text-muted-foreground" id="flavor-value">Not rated</span>
+                        </div>
+                        <div class="grid grid-cols-9 gap-1">
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="flavor" data-value="1">1</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="flavor" data-value="2">2</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="flavor" data-value="3">3</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="flavor" data-value="4">4</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="flavor" data-value="5">5</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="flavor" data-value="6">6</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="flavor" data-value="7">7</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="flavor" data-value="8">8</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="flavor" data-value="9">9</button>
+                        </div>
+                    </div>
+
+                    <div class="rating-attribute">
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="font-medium">Aftertaste</label>
+                            <span class="text-sm text-muted-foreground" id="aftertaste-value">Not rated</span>
+                        </div>
+                        <div class="grid grid-cols-9 gap-1">
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="aftertaste" data-value="1">1</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="aftertaste" data-value="2">2</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="aftertaste" data-value="3">3</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="aftertaste" data-value="4">4</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="aftertaste" data-value="5">5</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="aftertaste" data-value="6">6</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="aftertaste" data-value="7">7</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="aftertaste" data-value="8">8</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="aftertaste" data-value="9">9</button>
+                        </div>
+                    </div>
+
+                    <div class="rating-attribute">
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="font-medium">Mouthfeel</label>
+                            <span class="text-sm text-muted-foreground" id="mouthfeel-value">Not rated</span>
+                        </div>
+                        <div class="grid grid-cols-9 gap-1">
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="mouthfeel" data-value="1">1</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="mouthfeel" data-value="2">2</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="mouthfeel" data-value="3">3</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="mouthfeel" data-value="4">4</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="mouthfeel" data-value="5">5</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="mouthfeel" data-value="6">6</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="mouthfeel" data-value="7">7</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="mouthfeel" data-value="8">8</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="mouthfeel" data-value="9">9</button>
+                        </div>
+                    </div>
+
+                    <div class="rating-attribute">
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="font-medium">Acidity</label>
+                            <span class="text-sm text-muted-foreground" id="acidity-value">Not rated</span>
+                        </div>
+                        <div class="grid grid-cols-9 gap-1">
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="acidity" data-value="1">1</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="acidity" data-value="2">2</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="acidity" data-value="3">3</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="acidity" data-value="4">4</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="acidity" data-value="5">5</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="acidity" data-value="6">6</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="acidity" data-value="7">7</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="acidity" data-value="8">8</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="acidity" data-value="9">9</button>
+                        </div>
+                    </div>
+
+                    <div class="rating-attribute">
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="font-medium">Sweetness</label>
+                            <span class="text-sm text-muted-foreground" id="sweetness-value">Not rated</span>
+                        </div>
+                        <div class="grid grid-cols-9 gap-1">
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="sweetness" data-value="1">1</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="sweetness" data-value="2">2</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="sweetness" data-value="3">3</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="sweetness" data-value="4">4</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="sweetness" data-value="5">5</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="sweetness" data-value="6">6</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="sweetness" data-value="7">7</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="sweetness" data-value="8">8</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="sweetness" data-value="9">9</button>
+                        </div>
+                    </div>
+
+                    <div class="rating-attribute">
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="font-medium">Overall Impression</label>
+                            <span class="text-sm text-muted-foreground" id="impression-value">Not rated</span>
+                        </div>
+                        <div class="grid grid-cols-9 gap-1">
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="impression" data-value="1">1</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="impression" data-value="2">2</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="impression" data-value="3">3</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="impression" data-value="4">4</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="impression" data-value="5">5</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="impression" data-value="6">6</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="impression" data-value="7">7</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="impression" data-value="8">8</button>
+                            <button class="rating-button h-8 w-8 rounded-full border border-border text-xs font-medium" data-attribute="impression" data-value="9">9</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="notes-section" class="bg-card rounded-xl p-6 shadow-sm">
+                <h3 class="text-lg font-semibold mb-4">Tasting Notes</h3>
+                <textarea class="w-full h-32 p-4 border border-border rounded-lg resize-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Add your tasting notes..."></textarea>
+            </section>
+
+            <section id="navigation-section" class="flex justify-between items-center space-x-4">
+                <button class="flex-1 bg-muted text-foreground py-3 px-6 rounded-xl font-medium hover:bg-secondary/20 transition-colors">
+                    <i class="fa-solid fa-arrow-left mr-2"></i>Previous
+                </button>
+                <button class="flex-1 bg-primary text-primary-foreground py-3 px-6 rounded-xl font-medium hover:bg-primary/90 transition-colors">
+                    Next<i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </section>
+
+            <div id="coffee-dots" class="flex justify-center space-x-2 py-4">
+                <div class="w-2 h-2 rounded-full bg-muted"></div>
+                <div class="w-2 h-2 rounded-full bg-primary"></div>
+                <div class="w-2 h-2 rounded-full bg-muted"></div>
+                <div class="w-2 h-2 rounded-full bg-muted"></div>
+                <div class="w-2 h-2 rounded-full bg-muted"></div>
+            </div>
+        </main>
+    </div>
+
+    <div id="qr-modal" class="fixed inset-0 bg-black/50 modal-overlay hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-card rounded-2xl p-6 max-w-sm w-full modal-content">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold">Share Session</h3>
+                <button id="close-modal" class="p-2 hover:bg-muted rounded-lg transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="text-center">
+                <div id="qrcode" class="inline-block p-4 bg-white rounded-lg mb-4"></div>
+                <div class="bg-muted rounded-lg p-4 mb-4">
+                    <p class="text-sm text-muted-foreground mb-1">Session Code</p>
+                    <p class="text-2xl font-bold font-mono text-primary">ETH-2024</p>
+                </div>
+                <button class="w-full bg-primary text-primary-foreground py-3 rounded-xl font-medium hover:bg-primary/90 transition-colors">
+                    <i class="fa-solid fa-copy mr-2"></i>Copy Code
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', function() {
+            const menuButton = document.getElementById('menu-button');
+            const menuDropdown = document.getElementById('menu-dropdown');
+            const shareButton = document.getElementById('share-session');
+            const qrModal = document.getElementById('qr-modal');
+            const closeModal = document.getElementById('close-modal');
+            
+            menuButton.addEventListener('click', function(e) {
+                e.stopPropagation();
+                menuDropdown.classList.toggle('hidden');
+            });
+            
+            document.addEventListener('click', function() {
+                menuDropdown.classList.add('hidden');
+            });
+            
+            shareButton.addEventListener('click', function() {
+                menuDropdown.classList.add('hidden');
+                qrModal.classList.remove('hidden');
+                document.getElementById('qrcode').innerHTML = '';
+                QRCode.toCanvas(document.createElement('canvas'), 'ETH-2024-SESSION', {
+                    width: 200,
+                    margin: 2
+                }, function(error, canvas) {
+                    if (!error) document.getElementById('qrcode').appendChild(canvas);
+                });
+            });
+            
+            closeModal.addEventListener('click', function() {
+                qrModal.classList.add('hidden');
+            });
+            
+            qrModal.addEventListener('click', function(e) {
+                if (e.target === qrModal) qrModal.classList.add('hidden');
+            });
+            
+            const ratingButtons = document.querySelectorAll('.rating-button');
+            const ratingLabels = {
+                1: 'Extremely Low',
+                2: 'Very Low',
+                3: 'Moderately Low',
+                4: 'Slightly Low',
+                5: 'Neither High nor Low',
+                6: 'Slightly High',
+                7: 'Moderately High',
+                8: 'Very High',
+                9: 'Extremely High'
+            };
+            
+            ratingButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const attribute = this.dataset.attribute;
+                    const value = this.dataset.value;
+                    const valueDisplay = document.getElementById(attribute + '-value');
+                    
+                    document.querySelectorAll(`[data-attribute="${attribute}"]`).forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    this.classList.add('active');
+                    valueDisplay.textContent = `${value} - ${ratingLabels[value]}`;
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+---
+alwaysApply: true
+---
+
+# BrewBook Project Rules
+
+## Mandatory References
+- ALWAYS reference HTML files in concept/ folder as the source of truth for UI design
+- NEVER deviate from colors, fonts, spacing, or layouts defined in HTML files without explicit permission
+- CHECK navigation/navigation.md before implementing any screen navigation
+- FOLLOW the class architecture in architecture/ Mermaid file for all backend code
+
+## Design System Enforcement
+- Extract ALL design tokens from HTML files (colors, typography, spacing, shadows, borders)
+- Store design tokens in lib/theme/app_theme.dart
+- NO magic numbers in widgets - use theme constants only
+- Components must visually match the HTML designs pixel-perfectly
+
+## State Management
+- Bloc
+- Keep business logic out of UI widgets
+- Use ViewModels or Controllers for screen logic
+
+## Component Development
+- Build reusable components for repeated UI patterns
+- Make components configurable with named parameters
+- Include example usage in component documentation
+
+## Navigation
+- Reference navigation.md for all routing decisions
+- Implement deep linking support
+- Use named routes for maintainability
+
+## Assets
+- Use icons from icons/ folder exclusively
+- Configure all assets in pubspec.yaml
+- Use const constructors for asset widgets when possible
+
+## Quality Standards
+- Write self-documenting code with clear variable names
+- Add TODO comments for incomplete features
+- No nested widgets beyond 5 levels - extract to separate widgets
+- Implement responsive design using LayoutBuilder or MediaQuery
+- Test on multiple screen sizes
+
+## Git Workflow
+- Commit after completing each screen or major component
+- Use conventional commits: feat/fix/refactor/docs
+- Reference HTML files in commit messages when implementing designs
