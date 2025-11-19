@@ -49,18 +49,42 @@ class _CoffeeTastingPageState extends State<CoffeeTastingPage> {
     });
   }
 
+  bool _areAllAttributesRated() {
+    return _ratings.values.every((rating) => rating != null);
+  }
+
   void _handlePrevious() {
     if (_currentCoffeeIndex > 0) {
       setState(() {
         _currentCoffeeIndex--;
+        // TODO: Load ratings for previous coffee
+        _ratings.updateAll((key, value) => null);
       });
     }
   }
 
   void _handleNext() {
+    if (!_areAllAttributesRated()) {
+      // Show error message
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('Please rate all attributes before continuing'),
+          backgroundColor: AppTheme.destructive,
+          behavior: SnackBarBehavior.floating,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppTheme.radius),
+          ),
+        ),
+      );
+      return;
+    }
+
     if (_currentCoffeeIndex < _totalCoffees - 1) {
       setState(() {
         _currentCoffeeIndex++;
+        // TODO: Save current ratings and load next coffee's ratings
+        _ratings.updateAll((key, value) => null);
+        _notesController.clear();
       });
     } else {
       _handleFinish();
@@ -468,7 +492,7 @@ class _CoffeeTastingPageState extends State<CoffeeTastingPage> {
                 Expanded(
                   child: PrimaryButton(
                     text: _currentCoffeeIndex < _totalCoffees - 1 ? 'Next' : 'Finish',
-                    onPressed: _handleNext,
+                    onPressed: _areAllAttributesRated() ? _handleNext : null,
                     icon: _currentCoffeeIndex < _totalCoffees - 1
                         ? Icons.arrow_forward
                         : Icons.check,
