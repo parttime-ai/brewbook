@@ -13,6 +13,8 @@ import '../../features/auth/presentation/pages/verification_page.dart';
 import '../../features/auth/presentation/pages/reset_password_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/session/presentation/pages/create_session_page.dart';
+import '../../features/session/presentation/pages/session_settings_page.dart';
+import '../../features/tasting/presentation/pages/coffee_tasting_page.dart';
 
 /// App routes configuration
 /// 
@@ -71,12 +73,7 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/session-settings',
       name: 'session-settings',
-      builder: (context, state) {
-        // TODO: Implement SessionSettingsPage based on session_settings.html
-        return const Scaffold(
-          body: Center(child: Text('Session Settings Page')),
-        );
-      },
+      builder: (context, state) => const SessionSettingsPage(),
     ),
     GoRoute(
       path: '/group-session-settings',
@@ -101,10 +98,15 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/tasting',
       name: 'tasting',
+      builder: (context, state) => const CoffeeTastingPage(),
+    ),
+    GoRoute(
+      path: '/tasting-completed',
+      name: 'tasting-completed',
       builder: (context, state) {
-        // TODO: Implement TastingPage based on coffee_tasting.html
+        // TODO: Implement TastingCompletedPage based on tasting_completed.html
         return const Scaffold(
-          body: Center(child: Text('Tasting Page')),
+          body: Center(child: Text('Tasting Completed Page')),
         );
       },
     ),
