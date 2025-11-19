@@ -16,7 +16,6 @@ class AppTextField extends StatelessWidget {
   final void Function(String)? onChanged;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
-  final Widget? prefixIcon;
   final bool enabled;
   final int? maxLines;
   final bool required;
