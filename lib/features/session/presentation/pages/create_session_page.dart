@@ -36,7 +36,14 @@ class _CreateSessionPageState extends State<CreateSessionPage> {
   }
 
   void _validateForm() {
-    final isValid = _coffeeCards.any((card) => card.coffeeName.isNotEmpty);
+    // Check that all coffee cards have all required fields filled
+    final isValid = _coffeeCards.isNotEmpty &&
+        _coffeeCards.every((card) =>
+            card.coffeeName.trim().isNotEmpty &&
+            card.variety.trim().isNotEmpty &&
+            card.origin.trim().isNotEmpty &&
+            card.roastLevel.isNotEmpty);
+    
     setState(() {
       _isFormValid = isValid;
     });
@@ -275,7 +282,11 @@ class CoffeeCardData {
   String? photoPath;
   List<String> flavors = [];
 
-  bool get isValid => coffeeName.isNotEmpty;
+  bool get isValid =>
+      coffeeName.trim().isNotEmpty &&
+      variety.trim().isNotEmpty &&
+      origin.trim().isNotEmpty &&
+      roastLevel.isNotEmpty;
 }
 
 class CoffeeCard extends StatefulWidget {
@@ -326,24 +337,34 @@ class _CoffeeCardState extends State<CoffeeCard> {
     _priceController = TextEditingController(text: _data.price);
     
     _nameController.addListener(() {
-      _data.coffeeName = _nameController.text;
-      _updateData();
+      setState(() {
+        _data.coffeeName = _nameController.text;
+        _updateData();
+      });
     });
     _roasterController.addListener(() {
-      _data.roaster = _roasterController.text;
-      _updateData();
+      setState(() {
+        _data.roaster = _roasterController.text;
+        _updateData();
+      });
     });
     _varietyController.addListener(() {
-      _data.variety = _varietyController.text;
-      _updateData();
+      setState(() {
+        _data.variety = _varietyController.text;
+        _updateData();
+      });
     });
     _originController.addListener(() {
-      _data.origin = _originController.text;
-      _updateData();
+      setState(() {
+        _data.origin = _originController.text;
+        _updateData();
+      });
     });
     _priceController.addListener(() {
-      _data.price = _priceController.text;
-      _updateData();
+      setState(() {
+        _data.price = _priceController.text;
+        _updateData();
+      });
     });
   }
 
@@ -477,7 +498,7 @@ class _CoffeeCardState extends State<CoffeeCard> {
                     selected: isSelected,
                     onSelected: (selected) {
                       setState(() {
-                        _data.roastLevel = selected ? level : '';
+                        _data.roastLevel = selected ? level : 'Unknown';
                         _updateData();
                       });
                     },
