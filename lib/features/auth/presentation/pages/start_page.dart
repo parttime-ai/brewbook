@@ -43,7 +43,7 @@ class _StartPageState extends State<StartPage> {
   }
 
   void _handleForgotPassword() {
-    // TODO: Navigate to reset password
+    context.push('/reset-password');
   }
 
   @override

@@ -24,7 +24,6 @@ class _ResetPasswordPageState extends State<ResetPasswordPage>
   final _emailController = TextEditingController();
   
   bool _isLoading = false;
-  bool _showSuccess = false;
   late AnimationController _shakeController;
 
   @override
@@ -60,7 +59,6 @@ class _ResetPasswordPageState extends State<ResetPasswordPage>
     if (mounted) {
       setState(() {
         _isLoading = false;
-        _showSuccess = true;
       });
 
       // Show success message
@@ -88,15 +86,6 @@ class _ResetPasswordPageState extends State<ResetPasswordPage>
 
       // Clear email field
       _emailController.clear();
-
-      // Reset success state after delay
-      Future.delayed(const Duration(seconds: 3), () {
-        if (mounted) {
-          setState(() {
-            _showSuccess = false;
-          });
-        }
-      });
     }
   }
 
