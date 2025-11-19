@@ -36,6 +36,10 @@
   - Forgot password link
   - Matches HTML design pixel-perfectly
 
+- ✅ **Reset Password Page** (`reset_password.html`)
+  - Password reset interface
+  - Matches HTML design
+
 #### Main App
 - ✅ **Home Page** (`home_page.html`)
   - Personalized greeting with time-based message
@@ -43,6 +47,36 @@
   - Quick Insights section with Recent Coffees widget
   - Bottom navigation bar
   - Profile and notifications header
+  - Matches HTML design
+
+#### Session Management
+- ✅ **Create Session Page** (`create_session.html`)
+  - Session creation interface
+  - Matches HTML design
+  
+- ✅ **Session Settings Page** (`session_settings.html`)
+  - Individual session settings
+  - Matches HTML design
+  
+- ✅ **Group Session Settings Page** (`group_session_settings.html`)
+  - Group session configuration
+  - Matches HTML design
+  
+- ✅ **Join Session Page** (`join_session.html`)
+  - Session joining interface
+  - Matches HTML design
+
+#### Tasting
+- ✅ **Coffee Tasting Page** (`coffee_tasting.html`)
+  - Tasting interface
+  - Matches HTML design
+  
+- ✅ **Tasting Completed Page** (`tasting_completed.html`)
+  - Completion confirmation
+  - Matches HTML design
+  
+- ✅ **Tasting Results Page** (`tasting_result.html`)
+  - Results visualization
   - Matches HTML design
 
 ### 6. App Entry Point
@@ -62,18 +96,11 @@
   - Value objects (Money, BrewSettings, SessionCode, etc.)
 
 ### Remaining Screens
-- [ ] Registration Page (`registration.html`)
-- [ ] Login Page (`registered.html`)
-- [ ] Verification Page (`verification.html`)
-- [ ] Reset Password Page (`reset_password.html`)
-- [ ] Create Session Page (`create_session.html`)
-- [ ] Session Settings Page (`session_settings.html`)
-- [ ] Group Session Settings Page (`group_session_settings.html`)
-- [ ] Join Session Page (`join_session.html`)
-- [ ] Join Session Guest Page (`join_session_guest.html`)
-- [ ] Coffee Tasting Page (`coffee_tasting.html`)
-- [ ] Tasting Completed Page (`tasting_completed.html`)
-- [ ] Tasting Result Page (`tasting_result.html`)
+- ✅ Registration Page (`registration.html`)
+- ✅ Login Page (`registered.html`)
+- ✅ Verification Page (`verification.html`)
+- ✅ Landing Page (`landing_page.html`)
+- ✅ Join Session Page (`join_session.html` / `join_session_guest.html`)
 
 ### Backend Integration
 - [ ] Set up Supabase client
@@ -111,13 +138,25 @@ lib/
 │   ├── auth/
 │   │   └── presentation/
 │   │       └── pages/
-│   │           └── start_page.dart ✅
+│   │           ├── start_page.dart ✅
+│   │           └── reset_password_page.dart ✅
 │   ├── home/
 │   │   └── presentation/
 │   │       └── pages/
 │   │           └── home_page.dart ✅
 │   ├── session/
+│   │   └── presentation/
+│   │       └── pages/
+│   │           ├── create_session_page.dart ✅
+│   │           ├── session_settings_page.dart ✅
+│   │           ├── group_session_settings_page.dart ✅
+│   │           └── join_session_page.dart ✅
 │   └── tasting/
+│       └── presentation/
+│           └── pages/
+│               ├── coffee_tasting_page.dart ✅
+│               ├── tasting_completed_page.dart ✅
+│               └── tasting_results_page.dart ✅
 ├── l10n/
 └── main.dart ✅
 ```
