@@ -12,6 +12,7 @@ import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/verification_page.dart';
 import '../../features/auth/presentation/pages/reset_password_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/session/presentation/pages/create_session_page.dart';
 
 /// App routes configuration
 /// 
@@ -65,10 +66,25 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/create-session',
       name: 'create-session',
+      builder: (context, state) => const CreateSessionPage(),
+    ),
+    GoRoute(
+      path: '/session-settings',
+      name: 'session-settings',
       builder: (context, state) {
-        // TODO: Implement CreateSessionPage based on create_session.html
+        // TODO: Implement SessionSettingsPage based on session_settings.html
         return const Scaffold(
-          body: Center(child: Text('Create Session Page')),
+          body: Center(child: Text('Session Settings Page')),
+        );
+      },
+    ),
+    GoRoute(
+      path: '/group-session-settings',
+      name: 'group-session-settings',
+      builder: (context, state) {
+        // TODO: Implement GroupSessionSettingsPage based on group_session_settings.html
+        return const Scaffold(
+          body: Center(child: Text('Group Session Settings Page')),
         );
       },
     ),
