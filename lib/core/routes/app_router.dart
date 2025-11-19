@@ -10,6 +10,7 @@ import '../../features/auth/presentation/pages/start_page.dart';
 import '../../features/auth/presentation/pages/registration_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/verification_page.dart';
+import '../../features/auth/presentation/pages/reset_password_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 
 /// App routes configuration
@@ -104,12 +105,7 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/reset-password',
       name: 'reset-password',
-      builder: (context, state) {
-        // TODO: Implement ResetPasswordPage based on reset_password.html
-        return const Scaffold(
-          body: Center(child: Text('Reset Password Page')),
-        );
-      },
+      builder: (context, state) => const ResetPasswordPage(),
     ),
   ],
 );
