@@ -311,6 +311,7 @@ class _LandingPageState extends State<LandingPage>
                                 height: 32,
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
+                                  color: Colors.transparent,
                                   border: Border.all(
                                     color: AppTheme.secondary.withOpacity(0.3),
                                     width: 2,
@@ -322,29 +323,15 @@ class _LandingPageState extends State<LandingPage>
                                 builder: (context, child) {
                                   return Transform.rotate(
                                     angle: _spinController.value * 2 * 3.14159,
-                                    child: Container(
+                                    child: SizedBox(
                                       width: 32,
                                       height: 32,
-                                      decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        border: Border(
-                                          top: BorderSide(
-                                            color: AppTheme.secondary,
-                                            width: 2,
-                                          ),
-                                          right: BorderSide(
-                                            color: Colors.transparent,
-                                            width: 2,
-                                          ),
-                                          bottom: BorderSide(
-                                            color: Colors.transparent,
-                                            width: 2,
-                                          ),
-                                          left: BorderSide(
-                                            color: Colors.transparent,
-                                            width: 2,
-                                          ),
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        valueColor: AlwaysStoppedAnimation<Color>(
+                                          AppTheme.secondary,
                                         ),
+                                        value: null,
                                       ),
                                     ),
                                   );

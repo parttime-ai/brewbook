@@ -94,7 +94,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
   void _handleSignUp() {
     if (_formKey.currentState!.validate() && _isFormValid) {
       // TODO: Implement sign up logic
-      context.push('/verification');
+      final email = _emailController.text;
+      context.push('/verification?email=${Uri.encodeComponent(email)}');
     }
   }
 

@@ -9,6 +9,7 @@ import '../../features/auth/presentation/pages/landing_page.dart';
 import '../../features/auth/presentation/pages/start_page.dart';
 import '../../features/auth/presentation/pages/registration_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
+import '../../features/auth/presentation/pages/verification_page.dart';
 import '../../features/home/presentation/pages/home_page.dart';
 
 /// App routes configuration
@@ -48,10 +49,8 @@ final appRouter = GoRouter(
       path: '/verification',
       name: 'verification',
       builder: (context, state) {
-        // TODO: Implement VerificationPage based on verification.html
-        return const Scaffold(
-          body: Center(child: Text('Verification Page')),
-        );
+        final email = state.uri.queryParameters['email'];
+        return VerificationPage(email: email);
       },
     ),
     GoRoute(
