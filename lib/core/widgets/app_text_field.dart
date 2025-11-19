@@ -16,6 +16,7 @@ class AppTextField extends StatelessWidget {
   final void Function(String)? onChanged;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
+  final Widget? prefixIcon;
   final bool enabled;
   final int? maxLines;
   final bool required;
@@ -31,6 +32,7 @@ class AppTextField extends StatelessWidget {
     this.onChanged,
     this.prefixIcon,
     this.suffixIcon,
+    this.prefixIcon,
     this.enabled = true,
     this.maxLines = 1,
     this.required = false,
