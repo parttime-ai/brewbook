@@ -31,7 +31,6 @@ class AppTextField extends StatelessWidget {
     this.onChanged,
     this.prefixIcon,
     this.suffixIcon,
-    this.prefixIcon,
     this.enabled = true,
     this.maxLines = 1,
     this.required = false,
