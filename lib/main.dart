@@ -3,9 +3,11 @@
 /// Main entry point for the Flutter application.
 /// Based on HTML designs in concept/ folder and architecture in architecture/
 
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'theme/app_theme.dart';
 import 'core/routes/app_router.dart';
 import 'core/config/supabase_config.dart';
@@ -13,6 +15,20 @@ import 'core/di/injection_container.dart' as di;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  
+  // Load environment variables from .env file
+  // Note: For Flutter Web, .env files need to be in assets or use build-time variables
+  // For mobile/desktop, .env can be in project root
+  try {
+    // Try loading .env file (works for mobile/desktop)
+    await dotenv.load(fileName: '.env');
+  } catch (e) {
+    // .env file not found - this is expected for web or if file doesn't exist
+    // Will use environment variables from system or throw error when accessing
+    if (kDebugMode) {
+      print('Note: .env file not found. Using system environment variables or will show error.');
+    }
+  }
   
   // Initialize Supabase
   await Supabase.initialize(
